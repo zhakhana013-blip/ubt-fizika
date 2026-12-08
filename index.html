@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ҰБТ ФИЗИКА | ЖАХАН АЛЯНҰР</title>
+<meta name="description" content="Физика пәнінен онлайн тест платформасы: оқушылар жеке кодпен кіріп тест тапсырады, мұғалім нәтижелерді талдайды.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23140f3d'/%3E%3Cg fill='none' stroke='%239d8cff' stroke-width='3'%3E%3Cellipse cx='32' cy='32' rx='24' ry='9'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='9' transform='rotate(60 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='9' transform='rotate(-60 32 32)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#0b0a24;--bg2:#120f3a;--card:#17144a;--card2:#1e1a5c;--line:#2d2878;--ink:#f3f2ff;--mut:#a9a5d8;--vio:#7b5cff;--vio2:#a28bff;--blue:#2e7bff;--cyan:#4fd1ff;--ok:#2fd68a;--bad:#ff5c7a;--warn:#ffc65c;--r:16px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.brand{font-family:Montserrat,Inter,sans-serif}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.08;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:0 0 14px}
+h3{font-size:18px;margin:0 0 10px}
+a{color:var(--vio2)}
+button,input,select,textarea{font:inherit;color:inherit}
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(1200px 600px at 80% -10%,#2a1f8a 0,transparent 60%),radial-gradient(900px 600px at -10% 110%,#0f3a8a 0,transparent 60%),linear-gradient(180deg,#0b0a24,#0d0b2e)}
+.bgfx svg{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.bgfx .f{position:absolute;color:#8f86e8;opacity:.18;font:600 20px/1 "Times New Roman",serif;font-style:italic;white-space:nowrap;animation:floaty 18s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-24px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+header.top{position:sticky;top:0;z-index:20;background:rgba(11,10,36,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px max(4vw,14px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:.2px;text-decoration:none;color:var(--ink)}
+.brand svg{width:36px;height:36px;flex:none}
+.brand small{display:block;font:500 11px Inter;color:var(--mut)}
+nav.menu{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav.menu a{color:var(--mut);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600;font-size:14px}
+nav.menu a:hover,nav.menu a.on{color:#fff;background:var(--card2)}
+main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,14px) 60px}
+.card{background:linear-gradient(180deg,rgba(30,26,92,.92),rgba(23,20,74,.92));border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,2.4vw,24px)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+.mut{color:var(--mut)}.sm{font-size:13px}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{background:#28237a}.btn:active{transform:scale(.98)}
+.btn.p{background:linear-gradient(135deg,var(--vio),var(--blue));border:0;box-shadow:0 8px 24px rgba(91,76,255,.35)}
+.btn.p:hover{filter:brightness(1.1)}
+.btn.d{background:#3a1430;border-color:#6b2448;color:#ffb3c4}
+.btn.s{min-height:36px;padding:6px 12px;font-size:14px;border-radius:10px}
+.btn.big{min-height:56px;font-size:17px;padding:14px 26px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+input[type=text],input[type=password],input[type=number],input[type=datetime-local],input[type=search],select,textarea{width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0f0d33;font-size:16px}
+textarea{min-height:90px;resize:vertical}
+label.f{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px;font-weight:600}
+.chk{display:flex;align-items:center;gap:8px;min-height:36px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--vio)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:#262170;color:#cfc8ff;white-space:nowrap}
+.pill.A{background:#123d33;color:#7dffc4}.pill.B{background:#3d3212;color:#ffd77d}.pill.C{background:#3d1229;color:#ff9dc7}
+.pill.pub{background:#123d33;color:#7dffc4}.pill.hid{background:#3a3a55;color:#cfd0e6}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;color:var(--mut);font-weight:700}
+td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.stat{padding:16px}.stat b{display:block;font:800 clamp(24px,4vw,34px)/1.1 Montserrat}.stat span{color:var(--mut);font-size:13px}
+.bar{height:10px;border-radius:99px;background:#0f0d33;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--vio),var(--cyan))}
+.hbar{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 56px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.hbar .bar{height:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:8px;width:min(92vw,460px)}
+.toast div{background:#221d6b;border:1px solid var(--vio);padding:12px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast div.e{border-color:var(--bad);background:#3a1430}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(5,4,20,.75);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}
+.modal>.card{width:min(100%,900px);max-width:100%}
+.hide{display:none!important}
+.loader{display:flex;justify-content:center;padding:60px}.loader i{width:44px;height:44px;border:4px solid var(--line);border-top-color:var(--vio2);border-radius:50%;animation:spin 1s linear infinite}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:min(72vh,640px)}
+.hero p.lead{font-size:clamp(16px,2vw,19px);color:#d6d3ff;max-width:56ch}
+.teacher{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.ph{position:relative;width:min(300px,70vw);aspect-ratio:1}
+.ph .ring{position:absolute;inset:-14px;border-radius:50%;border:2px dashed rgba(162,139,255,.55);animation:spin 40s linear infinite}
+.ph .ring2{position:absolute;inset:-34px;border-radius:50%;border:1px solid rgba(79,209,255,.25)}
+.ph .e{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px var(--cyan);top:-21px;left:calc(50% - 7px);transform-origin:7px calc(min(150px,35vw) + 21px);animation:spin 8s linear infinite}
+.ph .img{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 20px 60px rgba(91,76,255,.5);background:radial-gradient(circle at 30% 30%,#3b2fc9,#120f3a);display:flex;align-items:center;justify-content:center}
+.ph .img img{width:100%;height:100%;object-fit:cover}
+.ph .img svg{width:55%;opacity:.9}
+.tname{font:800 clamp(24px,3.4vw,34px)/1.1 Montserrat;letter-spacing:.5px}
+.tsub{color:var(--mut);font-weight:600}
+.features{margin-top:28px}
+.feat{display:flex;gap:14px;align-items:flex-start}.feat .ic{flex:none;width:46px;height:46px;border-radius:12px;background:#231e6e;display:flex;align-items:center;justify-content:center}
+.feat .ic svg{width:26px;height:26px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;text-align:center}.hero .row{justify-content:center}.hero p.lead{margin-inline:auto}.teacher{order:-1}}
+/* login */
+.namelist{display:grid;gap:8px;max-height:52vh;overflow:auto;padding-right:4px}
+.namebtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:52px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#14114a;cursor:pointer;font-weight:600}
+.namebtn:hover,.namebtn.on{border-color:var(--vio2);background:#221d6b}
+.av{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 13px Montserrat;background:linear-gradient(135deg,var(--vio),var(--blue))}
+.codein{font:700 26px/1 Montserrat!important;letter-spacing:8px;text-align:center;text-transform:uppercase}
+/* test */
+.tbar{position:sticky;top:0;z-index:30;background:rgba(11,10,36,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(4vw,14px)}
+.timer{font:800 22px/1 Montserrat;padding:8px 14px;border-radius:12px;background:#14114a;border:1px solid var(--line);white-space:nowrap}
+.timer.low{color:var(--bad);border-color:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.qnav{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
+.qnav button{min-height:40px;border-radius:10px;border:1px solid var(--line);background:#14114a;font-weight:700;cursor:pointer}
+.qnav button.ans{background:#1d4d3c;border-color:#2fd68a}
+.qnav button.cur{outline:2px solid var(--cyan)}
+.qbody{font-size:18px;line-height:1.6}
+.qimg{display:block;max-width:100%;max-height:340px;margin:14px auto;border-radius:12px;background:#fff}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 14px;min-height:56px;margin:10px 0;border-radius:14px;border:2px solid var(--line);background:#14114a;cursor:pointer;font-size:17px}
+.opt:hover{border-color:var(--vio2)}
+.opt .l{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 16px Montserrat;background:#262170}
+.opt.sel{border-color:var(--vio2);background:#2a2380}.opt.sel .l{background:linear-gradient(135deg,var(--vio),var(--blue))}
+.opt.right{border-color:var(--ok);background:#123d33}.opt.wrong{border-color:var(--bad);background:#3a1430}
+.ttl{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media(max-width:900px){.ttl{grid-template-columns:1fr}.ttl aside{order:2}}
+.sol{margin-top:10px;padding:12px;border-radius:12px;background:#0f0d33;border-left:4px solid var(--vio2)}
+/* admin */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px}
+.tabs button{flex:none;min-height:42px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:#14114a;font-weight:600;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:linear-gradient(135deg,var(--vio),var(--blue));border-color:transparent}
+.qed{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#13104300}
+.qed .opts{display:grid;gap:8px}
+.qed .o{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:center}
+.preview{padding:10px;border-radius:10px;background:#0f0d33;margin-top:6px;min-height:20px}
+.cnt{font-weight:700;padding:4px 10px;border-radius:8px;background:#0f0d33}
+.cnt.okk{color:var(--ok)}.cnt.no{color:var(--warn)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:12px;background:#231e6e;font-weight:600;font-size:13px;margin:3px}
+.fsec{scroll-margin-top:80px}
+.fitem{padding:12px 0;border-bottom:1px solid var(--line)}
+.fitem .k{font-size:19px;overflow-x:auto;padding:6px 0}
+.chart svg{width:100%;height:auto;display:block}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-size:12px}.stack td:empty{display:none}.hbar{grid-template-columns:minmax(0,100px) minmax(0,1fr) 48px}}
+@media print{.bgfx,header.top,.noprint{display:none!important}body{background:#fff;color:#000}.card{background:#fff;border-color:#ccc}}
+</style>
+</head>
+<body>
+<div class="bgfx" aria-hidden="true">
+<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+<defs><radialGradient id="gl"><stop offset="0" stop-color="#a28bff" stop-opacity=".9"/><stop offset="1" stop-color="#a28bff" stop-opacity="0"/></radialGradient></defs>
+<g fill="none" stroke="#6d5cff" stroke-opacity=".35"><path d="M-20 700 Q 300 120 620 700" stroke-dasharray="6 8"/><path d="M200 820 Q 600 250 1000 820"/><path d="M700 760 Q 950 380 1220 760" stroke-dasharray="3 7"/></g>
+<g transform="translate(1030 160)" fill="none" stroke="#7fb4ff" stroke-opacity=".45"><ellipse rx="110" ry="36"/><ellipse rx="110" ry="36" transform="rotate(60)"/><ellipse rx="110" ry="36" transform="rotate(-60)"/><circle r="10" fill="url(#gl)" stroke="none"/></g>
+<g transform="translate(150 200)" stroke="#a28bff" stroke-opacity=".35"><line x1="0" y1="0" x2="60" y2="40"/><line x1="0" y1="0" x2="-50" y2="50"/><line x1="0" y1="0" x2="10" y2="-70"/><circle r="12" fill="#3b2fc9" fill-opacity=".5"/><circle cx="60" cy="40" r="8" fill="#2e7bff" fill-opacity=".4"/><circle cx="-50" cy="50" r="8" fill="#2e7bff" fill-opacity=".4"/><circle cx="10" cy="-70" r="8" fill="#2e7bff" fill-opacity=".4"/></g>
+<g fill="#cfc8ff" fill-opacity=".5"><circle cx="300" cy="400" r="1.5"/><circle cx="900" cy="500" r="1.2"/><circle cx="600" cy="120" r="1.8"/><circle cx="1100" cy="650" r="1.5"/><circle cx="80" cy="560" r="1.2"/><circle cx="760" cy="300" r="1.4"/></g>
+</svg>
+<span class="f" style="left:6%;top:14%">F = ma</span><span class="f" style="left:72%;top:42%;animation-delay:-4s">p + ρv²/2 + ρgh = const</span>
+<span class="f" style="left:40%;top:78%;animation-delay:-8s">s = v₀t + at²/2</span><span class="f" style="left:82%;top:86%;animation-delay:-2s">M = F·d</span>
+<span class="f" style="left:12%;top:66%;animation-delay:-11s">F = G·m₁m₂/r²</span><span class="f" style="left:55%;top:8%;animation-delay:-6s">F_A = ρgV</span>
+</div>
+<header class="top noprint"><div class="topin">
+<a class="brand" href="#home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1e1a5c"/><g fill="none" stroke="#a28bff" stroke-width="2.6"><ellipse cx="32" cy="32" rx="24" ry="9"/><ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="24" ry="9" transform="rotate(-60 32 32)"/></g><circle cx="32" cy="32" r="5" fill="#4fd1ff"/></svg>
+<span>ҰБТ ФИЗИКА | ЖАХАН АЛЯНҰР<small>Онлайн тест платформасы</small></span></a>
+<nav class="menu" id="menu"></nav>
+</div></header>
+<main id="app"><div class="loader"><i></i></div></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="modal"></div>
+<script>
+{
+const SB_URL='https://wuxwlbxbwxyipwjltakr.supabase.co', SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind1eHdsYnhid3h5aXB3amx0YWtyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MDU3NTgsImV4cCI6MjExMjE4MTc1OH0.aV2UfsjqspmumjTB89p8Zmc6-C3V5ECszrxqpAX2mUY';
+const $=s=>document.querySelector(s), app=$('#app');
+const LS={get(k,d=null){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/&lt;br\s*\/?&gt;/gi,'<br>').replace(/&lt;(\/?)(b|i|sub|sup)&gt;/gi,'<$1$2>').replace(/\n/g,'<br>');
+const LET=['A','B','C','D'], TOPICS=['Кинематика','Динамика','Статика','Гидродинамика'];
+const LEVELS={A:'A деңгей — білу және түсіну',B:'B деңгей — қолдану',C:'C деңгей — талдау'};
+const BADGES={gold:['🥇','Физика үздігі'],fast:['⚡','Жылдам ойлаушы'],formula:['🧠','Формула шебері'],progress:['🚀','Үздік прогресс'],active:['🔥','Ең белсенді оқушы']};
+const fmtDate=d=>d?new Date(d).toLocaleString('kk-KZ',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+const fmtSecs=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+' мин '+String(s%60).padStart(2,'0')+' с'};
+const pct=(a,b)=>b?Math.round(1000*a/b)/10:0;
+const initials=n=>String(n||'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+function toast(m,err){const d=document.createElement('div');if(err)d.className='e';d.textContent=m;$('#toast').append(d);setTimeout(()=>d.remove(),err?6000:3500)}
+function math(el){if(window.renderMathInElement&&el){try{renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}}}
+let katexWait=null;function afterKatex(el){if(window.renderMathInElement)return math(el);clearInterval(katexWait);let n=0;katexWait=setInterval(()=>{if(window.renderMathInElement||++n>50){clearInterval(katexWait);math(el)}},200)}
+async function rpc(fn,args={}){
+  let r;
+  try{r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify(args)})}
+  catch(e){const er=new Error('Интернет байланысы жоқ. Қосылымды тексеріңіз.');er.offline=true;throw er}
+  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+  if(!r.ok){const msg=(j&&j.message)||('Сервер қатесі ('+r.status+')');
+    if(msg.startsWith('AUTH:')){const isAd=fn.startsWith('ad_');if(isAd)LS.del('ubt_ad');else LS.del('ubt_st');toast(msg.slice(5).trim(),1);location.hash=isAd?'#admin':'#login';throw new Error('auth')}
+    throw new Error(msg)}
+  return j;
+}
+function modal(html,wide){const m=$('#modal');m.innerHTML=`<div class="modal"><div class="card" style="${wide?'width:min(100%,1100px)':''}">${html}</div></div>`;const bg=m.firstChild;bg.addEventListener('click',e=>{if(e.target===bg)closeModal()});afterKatex(m);return m}
+function closeModal(){$('#modal').innerHTML=''}
+function confirmBox(text,okLabel='Иә',danger){return new Promise(res=>{const m=modal(`<h3>${esc(text)}</h3><div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn" data-x="0">Бас тарту</button><button class="btn ${danger?'d':'p'}" data-x="1">${esc(okLabel)}</button></div>`);m.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{closeModal();res(b.dataset.x==='1')})})}
+function loading(){app.innerHTML='<div class="loader"><i></i></div>'}
+function fail(e){if(e&&e.message==='auth')return;toast(e.message||String(e),1)}
+function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+let libP={};function lib(name,url){return libP[name]||(libP[name]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=url;s.onload=()=>res(window[name]);s.onerror=()=>{libP[name]=null;rej(new Error('Кітапхана жүктелмеді. Интернетті тексеріңіз.'))};document.head.append(s)}))}
+const XLSXlib=()=>lib('XLSX','https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+const MAMMOTH=()=>lib('mammoth','https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js');
+async function exportXlsx(name,sheets){const X=await XLSXlib();const wb=X.utils.book_new();for(const [sn,rows] of sheets){const ws=X.utils.aoa_to_sheet(rows);ws['!cols']=(rows[0]||[]).map((_,i)=>({wch:Math.min(60,Math.max(8,...rows.map(r=>String(r[i]??'').length))+2)}));X.utils.book_append_sheet(wb,ws,sn.slice(0,31))}
+  const out=X.write(wb,{bookType:'xlsx',type:'array'});download(name,new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}
+function resizeImage(file,max,square){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=()=>rej(new Error('Файл оқылмады'));fr.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error('Сурет ашылмады'));im.onload=()=>{let w=im.width,h=im.height,sx=0,sy=0,sw=w,sh=h;if(square){const m=Math.min(w,h);sx=(w-m)/2;sy=(h-m)/2;sw=sh=m;w=h=Math.min(max,m)}else{const k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k)}const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,sx,sy,sw,sh,0,0,w,h);res(c.toDataURL('image/jpeg',.85))};im.src=fr.result};fr.readAsDataURL(file)})}
+const ATOM='<svg viewBox="0 0 64 64"><g fill="none" stroke="#cfc8ff" stroke-width="2.4"><ellipse cx="32" cy="32" rx="26" ry="10"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(-60 32 32)"/></g><circle cx="32" cy="32" r="5" fill="#4fd1ff"/></svg>';
+
+/* ---------- menu & router ---------- */
+let INFO=null;
+function setMenu(active){const st=LS.get('ubt_st'),ad=LS.get('ubt_ad');const items=[['home','Басты бет'],['formulas','Формулалар'],st?['student','Жеке кабинет']:['login','Оқушы кіру'],['admin',ad?'Админ панель':'Мұғалім']];
+  $('#menu').innerHTML=items.map(([h,t])=>`<a href="#${h}" class="${active===h?'on':''}">${t}</a>`).join('')}
+const routes={home:viewHome,login:viewLogin,student:viewStudent,test:viewTest,result:viewResult,formulas:viewFormulas,admin:viewAdmin};
+let leaveHook=null;
+function route(){if(leaveHook){try{leaveHook()}catch(e){}leaveHook=null}closeModal();const h=(location.hash||'#home').slice(1)||'home';const [name]=h.split('-');const f=routes[name]||viewHome;$('.tbar')?.remove();document.querySelector('header.top').classList.remove('hide');setMenu(name);window.scrollTo(0,0);f(h)}
+window.addEventListener('hashchange',route);
+
+/* ---------- HOME ---------- */
+async function viewHome(){
+  loading();
+  try{INFO=await rpc('public_info')}catch(e){INFO=INFO||{teacher_name:'ЖАХАН АЛЯНҰР',teacher_subtitle:'Физика пәнінің мұғалімі | ҰБТ ФИЗИКА',stats:{}};fail(e)}
+  const s=INFO.stats||{};
+  app.innerHTML=`<section class="hero">
+   <div><span class="pill">⚛ Механика · Кинематика · Динамика · Статика · Гидродинамика</span>
+    <h1 style="margin-top:14px">ҰБТ ФИЗИКА<br><span style="background:linear-gradient(90deg,#a28bff,#4fd1ff);-webkit-background-clip:text;background-clip:text;color:transparent">ЖАХАН АЛЯНҰР</span></h1>
+    <p class="lead">Физикадан онлайн тест тапсыру платформасы. Есіміңізді тізімнен тауып, мұғалімнен алған жеке кодыңызбен кіріңіз де, жарияланған тесттерді орындаңыз. Нәтижеңіз бен прогресіңіз бірден көрінеді.</p>
+    <div class="row" style="margin-top:22px"><a class="btn p big" href="#login">🎓 Оқушы ретінде кіру</a><a class="btn big" href="#formulas">∑ Формулалар</a><a class="btn big" href="#admin">Мұғалім</a></div>
+    <div class="grid g3" style="margin-top:26px;max-width:560px">
+     <div class="card stat"><b>${+s.students||0}</b><span>тіркелген оқушы</span></div>
+     <div class="card stat"><b>${+s.tests||0}</b><span>жарияланған тест</span></div>
+     <div class="card stat"><b>${+s.attempts||0}</b><span>тапсырылған тест</span></div></div>
+   </div>
+   <div class="teacher"><div class="ph"><div class="ring2"></div><div class="ring"></div><div class="e"></div><div class="img">${INFO.photo&&/^data:image\//.test(INFO.photo)?`<img alt="Мұғалімнің суреті" src="${esc(INFO.photo)}">`:ATOM}</div></div>
+    <div class="tname">${esc(INFO.teacher_name)}</div><div class="tsub">${esc(INFO.teacher_subtitle)}</div></div>
+  </section>
+  <section class="grid g3 features">
+   ${[['M12 3v18M3 12h18','Жеке кодпен кіру','Әр оқушының өз коды бар. Басқа оқушының нәтижесі көрінбейді.'],['M4 19l5-6 4 3 7-9','Нәтиже мен прогресс','Тест біткен соң дұрыс, қате жауаптар, пайыз және тақырыптар бойынша көрсеткіш шығады.'],['M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z','Рейтинг және марапат','Физика үздігі, Жылдам ойлаушы, Формула шебері және басқа белгілер.']].map(([d,t,p])=>`<div class="card feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#a28bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></div><div><h3>${t}</h3><div class="mut sm">${p}</div></div></div>`).join('')}
+  </section>`;
+}
+
+/* ---------- STUDENT LOGIN ---------- */
+async function viewLogin(){
+  if(LS.get('ubt_st')){location.hash='#student';return}
+  loading();
+  try{INFO=await rpc('public_info')}catch(e){app.innerHTML=`<div class="card"><h2>Байланыс жоқ</h2><p class="mut">${esc(e.message)}</p><button class="btn p" id="rt">Қайталау</button></div>`;$('#rt').onclick=viewLogin;return}
+  const classes=INFO.classes||[];let cls=LS.get('ubt_cls');if(!classes.find(c=>c.id===cls))cls=classes[0]?.id;
+  app.innerHTML=`<div style="max-width:640px;margin:0 auto" class="card">
+   <h2>Оқушы ретінде кіру</h2>
+   <div id="clsWrap" class="${classes.length>1?'':'hide'}"><label class="f" for="cls">Сынып</label><select id="cls">${classes.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></div>
+   <div id="step1"><label class="f" for="q">1. Өз есіміңізді табыңыз</label><input id="q" type="search" placeholder="Есім бойынша іздеу..." autocomplete="off"><div class="namelist" id="names" style="margin-top:10px"></div></div>
+   <div id="step2" class="hide"><div class="row" style="margin:6px 0 12px"><div class="av" id="selAv"></div><b id="selName"></b><span class="sp"></span><button class="btn s" id="back">Басқа есім</button></div>
+    <form id="cf"><label class="f" for="code">2. Жеке құпия кодыңызды енгізіңіз</label><input id="code" class="codein" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="••••••">
+    <button class="btn p big" style="width:100%;margin-top:14px" id="go">Кіру</button><p class="mut sm" style="text-align:center">Кодты тек мұғалім береді. Оны ешкімге айтпаңыз.</p></form></div>
+  </div>`;
+  if(!classes.length){$('#names').innerHTML='<p class="mut">Әзірге сынып тіркелмеген.</p>';return}
+  let students=[],sel=null;
+  const load=async()=>{$('#names').innerHTML='<div class="loader"><i></i></div>';try{students=await rpc('class_students',{p_class:cls});LS.set('ubt_cls',cls);draw()}catch(e){fail(e)}};
+  const draw=()=>{const q=$('#q').value.trim().toLowerCase();const list=students.filter(s=>s.name.toLowerCase().includes(q));
+    $('#names').innerHTML=list.map(s=>`<button class="namebtn" data-id="${esc(s.id)}"><span class="av">${esc(initials(s.name))}</span>${esc(s.name)}</button>`).join('')||'<p class="mut">Табылмады.</p>';
+    $('#names').querySelectorAll('.namebtn').forEach(b=>b.onclick=()=>{sel=students.find(s=>s.id===b.dataset.id);$('#selName').textContent=sel.name;$('#selAv').textContent=initials(sel.name);$('#step1').classList.add('hide');$('#step2').classList.remove('hide');$('#code').value='';$('#code').focus()})};
+  $('#cls').value=cls;$('#cls').onchange=e=>{cls=e.target.value;load()};$('#q').oninput=draw;
+  $('#back').onclick=()=>{$('#step2').classList.add('hide');$('#step1').classList.remove('hide')};
+  $('#cf').onsubmit=async e=>{e.preventDefault();const code=$('#code').value.trim();if(!code){toast('Кодты енгізіңіз',1);return}$('#go').disabled=true;
+    try{const r=await rpc('student_login',{p_student:sel.id,p_code:code});if(r.error){toast(r.error,1);$('#code').select()}else{LS.set('ubt_st',{token:r.token,name:r.name});toast('Қош келдіңіз, '+r.name+'!');location.hash='#student'}}catch(er){fail(er)}finally{$('#go').disabled=false}};
+  load();
+}
+
+/* ---------- STUDENT DASHBOARD ---------- */
+function lineChart(points,h=180){ // points [{label,v}] v 0..100
+  if(!points.length)return '<p class="mut">Әзірге дерек жоқ.</p>';
+  const W=600,H=h,p=30,n=points.length,x=i=>p+(n===1?(W-2*p)/2:i*(W-2*p)/(n-1)),y=v=>H-p-(v/100)*(H-2*p);
+  const path=points.map((q,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(q.v).toFixed(1)).join(' ');
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Прогресс графигі">
+   ${[0,50,80,100].map(v=>`<line x1="${p}" x2="${W-p}" y1="${y(v)}" y2="${y(v)}" stroke="#2d2878" ${v?'stroke-dasharray="4 6"':''}/><text x="4" y="${y(v)+4}" fill="#a9a5d8" font-size="11">${v}%</text>`).join('')}
+   <path d="${path}" fill="none" stroke="url(#lg)" stroke-width="3"/><defs><linearGradient id="lg"><stop stop-color="#7b5cff"/><stop offset="1" stop-color="#4fd1ff"/></linearGradient></defs>
+   ${points.map((q,i)=>`<circle cx="${x(i)}" cy="${y(q.v)}" r="5" fill="#4fd1ff"><title>${esc(q.label)}: ${q.v}%</title></circle><text x="${x(i)}" y="${y(q.v)-10}" text-anchor="middle" fill="#fff" font-size="12">${q.v}%</text>`).join('')}
+  </svg></div>`}
+function rankTable(rows,anon){return `<div class="scroll"><table><thead><tr><th>Орын</th><th>Оқушы</th><th class="n">Орташа %</th><th class="n">Балл</th><th class="n">Тест</th><th>Белгілер</th></tr></thead><tbody>${rows.map((r,i)=>`<tr style="${r.me?'background:#2a2380':''}"><td>${r.rank?(r.rank<=3?['🥇','🥈','🥉'][r.rank-1]:'#'+r.rank):'—'}</td><td>${anon?'№'+(i+1):esc(r.name)}${r.me?' <span class="pill">Сіз</span>':''}</td><td class="n">${r.tests_done?r.avg_pct+'%':'—'}</td><td class="n">${+r.total_score||0}</td><td class="n">${r.tests_done}</td><td>${(r.badges||[]).map(b=>`<span title="${esc(BADGES[b]?.[1])}">${BADGES[b]?.[0]||''}</span>`).join(' ')}</td></tr>`).join('')}</tbody></table></div>`}
+async function viewStudent(){
+  const st=LS.get('ubt_st');if(!st){location.hash='#login';return}
+  loading();let d;try{d=await rpc('st_dashboard',{p_token:st.token})}catch(e){if(e.message!=='auth')app.innerHTML=`<div class="card"><h2>Қате</h2><p>${esc(e.message)}</p><button class="btn p" onclick="location.reload()">Қайталау</button></div>`;return}
+  const s=d.stats||{},hist=d.history||[];
+  const tests=d.tests.map(t=>{const left=t.allowed-t.used;let act;
+    if(t.active)act=`<button class="btn p" data-start="${esc(t.id)}">▶ Жалғастыру</button>`;
+    else if(!t.open)act=`<span class="mut sm">${t.starts_at&&new Date(t.starts_at)>new Date()?'Басталуы: '+fmtDate(t.starts_at):'Мерзімі аяқталды'}</span>`;
+    else if(left>0)act=`<button class="btn p" data-start="${esc(t.id)}">Тестті бастау</button>`;
+    else act='<span class="pill pub">✓ Тапсырылды</span>';
+    return `<div class="card"><h3>${esc(t.title)}</h3><div class="row sm mut" style="margin-bottom:10px"><span>⏱ ${t.duration_min} минут</span>${t.ends_at?`<span>· Соңғы мерзім: ${fmtDate(t.ends_at)}</span>`:''}<span>· Әрекет: ${t.used}/${t.allowed}</span></div>${t.topics?.length?`<div class="row" style="margin-bottom:12px">${t.topics.map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div>`:''}${t.description?`<p class="mut sm">${esc(t.description)}</p>`:''}${act}</div>`}).join('');
+  const myBadges=(s.badges||[]).map(b=>`<span class="badge">${BADGES[b][0]} ${BADGES[b][1]}</span>`).join('');
+  app.innerHTML=`<div class="row" style="margin-bottom:18px"><div class="av" style="width:56px;height:56px;font-size:20px">${esc(initials(d.me.name))}</div><div><h2 style="margin:0">${esc(d.me.name)}</h2><div class="mut">${esc(d.me.class)} сынып · ${esc(d.me.subject)}</div></div><span class="sp"></span><button class="btn" id="out">Шығу</button></div>
+  <div class="grid g4"><div class="card stat"><b>${s.tests_done?s.avg_pct+'%':'—'}</b><span>Орташа көрсеткіш</span></div><div class="card stat"><b>${+s.total_score||0}</b><span>Жинаған ұпай</span></div><div class="card stat"><b>${hist.length}</b><span>Тапсырған тест</span></div><div class="card stat"><b>${s.rank?'#'+s.rank:'—'}<small class="mut" style="font-size:14px"> / ${d.class_size}</small></b><span>Рейтингтегі орны</span></div></div>
+  ${myBadges?`<div class="card" style="margin-top:16px"><h3>Менің жетістіктерім</h3>${myBadges}</div>`:''}
+  <h2 style="margin-top:28px">Қолжетімді тесттер</h2><div class="grid g2">${tests||'<div class="card mut">Әзірге жарияланған тест жоқ. Мұғалім жариялаған кезде осында пайда болады.</div>'}</div>
+  <div class="grid g2" style="margin-top:28px"><div class="card"><h3>Жеке прогресс</h3>${lineChart(hist.map(h=>({label:h.test,v:+h.pct})))}</div>
+   <div class="card"><h3>Тапсырған тесттер</h3>${hist.length?`<div class="scroll"><table class="stack"><thead><tr><th>Тест</th><th class="n">Нәтиже</th><th class="n">%</th><th></th></tr></thead><tbody>${hist.slice().reverse().map(h=>`<tr><td data-l="Тест">${esc(h.test)}<div class="mut sm">${fmtDate(h.finished_at)}</div></td><td class="n" data-l="Нәтиже">${h.correct}/${h.total} · ${+h.score} балл</td><td class="n" data-l="%"><b>${h.pct}%</b></td><td><a class="btn s" href="#result-${esc(h.id)}">Толығырақ</a></td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">Әзірге тест тапсырылған жоқ.</p>'}</div></div>
+  ${d.ranking_public&&d.ranking?`<div class="card" style="margin-top:28px"><div class="row"><h3 style="margin:0">Сынып рейтингі</h3><span class="sp"></span><div class="tabs" style="margin:0"><button class="on" data-rk="all">Жалпы</button><button data-rk="week">Апталық</button></div></div><div id="rk" style="margin-top:10px"></div><p class="mut sm">${Object.values(BADGES).map(b=>b.join(' ')).join(' · ')}</p></div>`:''}`;
+  $('#out').onclick=async()=>{try{await rpc('logout',{p_token:st.token})}catch(e){}LS.del('ubt_st');location.hash='#home'};
+  app.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startTest(b.dataset.start));
+  if(d.ranking_public&&d.ranking){const show=k=>{$('#rk').innerHTML=rankTable((k==='week'?d.weekly:d.ranking)||[]);app.querySelectorAll('[data-rk]').forEach(x=>x.classList.toggle('on',x.dataset.rk===k))};app.querySelectorAll('[data-rk]').forEach(x=>x.onclick=()=>show(x.dataset.rk));show('all')}
+}
+async function startTest(id){const st=LS.get('ubt_st');
+  const ok=await confirmBox('Тестті бастайсыз ба? Уақыт бірден есептеле бастайды.','Бастау');if(!ok)return;
+  try{const a=await rpc('st_start',{p_token:st.token,p_test:id});LS.set('ubt_att_'+a.attempt_id,{...a,_t:Date.now()});location.hash='#test-'+a.attempt_id}catch(e){fail(e)}}
+/* ---------- TEST TAKING ---------- */
+async function viewTest(h){
+  const id=h.slice(5),st=LS.get('ubt_st');if(!st){location.hash='#login';return}
+  let A=LS.get('ubt_att_'+id);const AK='ubt_ans_'+id;
+  loading();
+  try{const f=await rpc('st_attempt',{p_token:st.token,p_attempt:id});if(f.status==='active'&&f.questions)A={...f,_t:Date.now()};else{LS.del('ubt_att_'+id);location.hash='#result-'+id;return}}catch(e){if(e.message==='auth')return;if(!e.offline){toast(e.message,1);location.hash='#student';return}}
+  if(!A){app.innerHTML='<div class="card"><h2>Тест табылмады</h2><a class="btn p" href="#student">Кабинетке оралу</a></div>';return}
+  LS.set('ubt_att_'+id,A);
+  const offset=new Date(A.server_now).getTime()-(A._t||Date.now());const deadline=new Date(A.deadline).getTime();
+  let ans={...(A.answers||{}),...(LS.get(AK,{}))};LS.set(AK,ans);
+  let cur=Math.min(LS.get('ubt_cur_'+id,0),A.questions.length-1),dirty=true,saving=false,done=false;
+  document.querySelector('header.top').classList.add('hide');
+  const bar=document.createElement('div');bar.className='tbar';bar.innerHTML=`<div class="row" style="max-width:1240px;margin:0 auto"><div style="flex:1 1 200px"><b class="brand" style="font-size:13px">ҰБТ ФИЗИКА | ЖАХАН АЛЯНҰР</b><div class="sm mut">${esc(A.title)} · ${A.variant===1?'I':'II'} нұсқа</div></div><span id="sv" class="sm mut"></span><div class="timer" id="tm">--:--</div></div>`;document.body.insertBefore(bar,app);
+  app.innerHTML=`<div class="ttl"><section class="card" id="qcard"></section><aside class="card"><h3>Сұрақтар</h3><div class="qnav" id="qnav"></div><p class="sm mut" style="margin-top:12px"><span id="cnt"></span></p><button class="btn p" style="width:100%" id="fin">ТЕСТТІ АЯҚТАУ</button><p class="sm mut">Жауаптар автоматты түрде сақталады. Интернет өшсе де жоғалмайды.</p></aside></div>`;
+  const qs=A.questions;
+  const drawNav=()=>{$('#qnav').innerHTML=qs.map((q,i)=>`<button class="${ans[q.id]!=null?'ans':''} ${i===cur?'cur':''}" data-i="${i}" aria-label="${i+1}-сұрақ">${i+1}</button>`).join('');$('#qnav').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;draw()});const n=Object.keys(ans).filter(k=>qs.some(q=>q.id===k)).length;$('#cnt').textContent=`Жауап берілді: ${n} / ${qs.length}`};
+  const draw=()=>{LS.set('ubt_cur_'+id,cur);const q=qs[cur];
+    $('#qcard').innerHTML=`<div class="row" style="margin-bottom:12px"><b style="font:800 20px Montserrat">${cur+1}-сұрақ</b><span class="mut">/ ${qs.length}</span><span class="sp"></span><span class="pill">${esc(q.topic)}</span><span class="pill ${esc(q.level)}">${esc(q.level)} деңгей</span></div>
+     <div class="qbody">${rich(q.body)}</div>${q.image?`<img class="qimg" alt="Сұраққа сурет" src="${esc(q.image)}">`:''}
+     <div>${q.options.map((o,k)=>`<button class="opt ${ans[q.id]===o.i?'sel':''}" data-o="${o.i}"><span class="l">${LET[k]}</span><span>${rich(o.t)}</span></button>`).join('')}</div>
+     <div class="row" style="margin-top:16px"><button class="btn" id="prev" ${cur?'':'disabled'}>← Алдыңғы</button><span class="sp"></span>${cur<qs.length-1?'<button class="btn p" id="next">Келесі →</button>':'<button class="btn p" id="fin2">ТЕСТТІ АЯҚТАУ</button>'}</div>`;
+    $('#qcard').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[q.id]=+b.dataset.o;LS.set(AK,ans);dirty=true;draw();sync()});
+    $('#prev').onclick=()=>{if(cur){cur--;draw()}};if($('#next'))$('#next').onclick=()=>{cur++;draw()};if($('#fin2'))$('#fin2').onclick=askFinish;
+    drawNav();afterKatex($('#qcard'))};
+  const setSv=(t,c)=>{const e=$('#sv');if(e){e.textContent=t;e.className='sm '+(c||'mut')}};
+  async function sync(){if(saving||done||!dirty)return;saving=true;dirty=false;setSv('Сақталуда…');
+    try{const r=await rpc('st_save',{p_token:st.token,p_attempt:id,p_answers:ans});if(r.ok)setSv('✓ Сақталды','ok');else if(r.status==='finished'){await finish(true)}else{setSv('Уақыт аяқталды','warn');await finish(true)}}
+    catch(e){dirty=true;if(e.message==='auth')return;setSv(e.offline?'⚠ Интернет жоқ — жауаптар құрылғыда сақталды':'⚠ '+e.message,'warn')}finally{saving=false}}
+  async function finish(auto){if(done)return;done=true;clearInterval(ti);clearInterval(si);setSv('Жіберілуде…');
+    for(let k=0;k<40;k++){try{const r=await rpc('st_finish',{p_token:st.token,p_attempt:id,p_answers:ans});LS.del(AK);LS.del('ubt_cur_'+id);LS.del('ubt_att_'+id);LS.set('ubt_res_'+id,r);if(auto)toast('Уақыт аяқталды. Жауаптарыңыз жіберілді.');location.hash='#result-'+id;return}
+      catch(e){if(e.message==='auth')return;if(!e.offline){toast(e.message,1);location.hash='#result-'+id;return}setSv('⚠ Интернет жоқ. Қосылған соң автоматты жіберіледі…','bad');await new Promise(r=>setTimeout(r,5000))}}}
+  async function askFinish(){const n=qs.filter(q=>ans[q.id]==null).length;if(await confirmBox(n?`${n} сұраққа жауап берілмеген. Тестті аяқтайсыз ба?`:'Барлық сұраққа жауап бердіңіз. Тестті аяқтайсыз ба?','Аяқтау'))finish(false)}
+  $('#fin').onclick=askFinish;
+  const tick=()=>{const left=deadline-(Date.now()+offset);const e=$('#tm');if(!e)return;const s=Math.max(0,Math.ceil(left/1000));e.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');e.classList.toggle('low',s<=120);if(left<=0)finish(true)};
+  const ti=setInterval(tick,500),si=setInterval(()=>{dirty=true;sync()},15000);tick();
+  const onl=()=>{dirty=true;sync()};window.addEventListener('online',onl);
+  const key=e=>{if(e.target.tagName==='INPUT'||$('#modal').innerHTML)return;if(e.key==='ArrowRight'&&cur<qs.length-1){cur++;draw()}else if(e.key==='ArrowLeft'&&cur){cur--;draw()}else if(/^[1-4]$/.test(e.key)){const o=qs[cur].options[+e.key-1];if(o){ans[qs[cur].id]=o.i;LS.set(AK,ans);dirty=true;draw();sync()}}};document.addEventListener('keydown',key);
+  const bu=e=>{if(!done){e.preventDefault();e.returnValue=''}};window.addEventListener('beforeunload',bu);
+  leaveHook=()=>{clearInterval(ti);clearInterval(si);window.removeEventListener('online',onl);document.removeEventListener('keydown',key);window.removeEventListener('beforeunload',bu);if(!done){sync()}};
+  draw();sync();
+}
+
+/* ---------- RESULT ---------- */
+function hbars(obj,order){const keys=order?order.filter(k=>obj[k]):Object.keys(obj);return keys.map(k=>{const v=obj[k],p=pct(v.c,v.n);return `<div class="hbar"><span>${esc(k)}</span><div class="bar"><i style="width:${p}%"></i></div><b class="n">${p}%</b></div>`}).join('')}
+function groupOf(p){return p>=80?['Жоғары деңгей','ok']:p>=50?['Орта деңгей','warn']:['Төмен деңгей','bad']}
+async function viewResult(h){
+  const id=h.slice(7),st=LS.get('ubt_st');if(!st){location.hash='#login';return}
+  loading();let r;try{r=await rpc('st_result',{p_token:st.token,p_attempt:id})}catch(e){r=LS.get('ubt_res_'+id);if(!r){if(e.message!=='auth')app.innerHTML=`<div class="card"><h2>Нәтиже қолжетімсіз</h2><p class="mut">${esc(e.message)}</p><a class="btn p" href="#student">Кабинетке оралу</a></div>`;return}}
+  const wrong=r.answered-r.correct,skip=r.total-r.answered,[g,gc]=groupOf(+r.pct);
+  app.innerHTML=`<div class="card" style="text-align:center"><div class="mut">${esc(r.title)}</div><h1 style="font-size:clamp(44px,9vw,80px);margin:8px 0">${r.pct}%</h1><div class="${gc}" style="font-weight:700">${g}</div>
+   <div class="grid g4" style="margin-top:20px;text-align:left"><div class="card stat"><b class="ok">${r.correct}</b><span>Дұрыс жауап</span></div><div class="card stat"><b class="bad">${wrong}</b><span>Қате жауап</span></div><div class="card stat"><b>${skip}</b><span>Жауап берілмеген</span></div><div class="card stat"><b>${+r.score} / ${+r.max}</b><span>Жинаған балл</span></div></div>
+   <p class="mut sm">Уақыт: ${fmtSecs(r.secs)} · Балл: A — 1, B — 2, C — 3 ұпай</p></div>
+  <div class="grid g2" style="margin-top:16px"><div class="card"><h3>Тақырыптар бойынша</h3>${hbars(r.by_topic||{},TOPICS.concat(Object.keys(r.by_topic||{}).filter(k=>!TOPICS.includes(k))))}</div><div class="card"><h3>Деңгейлер бойынша</h3>${hbars(Object.fromEntries(Object.entries(r.by_level||{}).map(([k,v])=>[k+' деңгей',v])),['A деңгей','B деңгей','C деңгей'])}</div></div>
+  ${r.review&&r.items?`<div class="card" style="margin-top:16px"><h2>Қателерді талдау</h2>${r.items.map((q,i)=>`<div style="padding:14px 0;border-bottom:1px solid var(--line)"><div class="row"><b>${i+1}.</b><span class="pill">${esc(q.topic)}</span><span class="pill ${esc(q.level)}">${esc(q.level)}</span><span class="sp"></span>${q.answer==null?'<span class="warn">Жауап жоқ</span>':q.answer===q.correct?'<span class="ok">✓ Дұрыс</span>':'<span class="bad">✗ Қате</span>'}</div><div class="qbody" style="margin-top:8px">${rich(q.body)}</div>${q.image?`<img class="qimg" alt="" src="${esc(q.image)}">`:''}${q.options.map((o,k)=>`<div class="opt ${k===q.correct?'right':k===q.answer?'wrong':''}" style="cursor:default"><span class="l">${LET[k]}</span><span>${rich(o)}</span></div>`).join('')}${q.solution?`<div class="sol"><b>Шешуі:</b> ${rich(q.solution)}${q.formulas?`<div class="mut sm" style="margin-top:6px">Формулалар: ${rich(q.formulas)}</div>`:''}</div>`:''}</div>`).join('')}</div>`:`<div class="card mut" style="margin-top:16px">Дұрыс жауаптар мен шешімдер мұғалім рұқсат бергенде ғана ашылады.</div>`}
+  <div class="row" style="margin-top:16px"><a class="btn p" href="#student">Кабинетке оралу</a></div>`;
+  afterKatex(app);
+}
+
+/* ---------- FORMULAS ---------- */
+const FORMULAS=[
+ ['Кинематика',[
+  ['Орташа жылдамдық','v_{\\text{орт}}=\\dfrac{s}{t}','$s$ — жол (м), $t$ — уақыт (с), $v$ — м/с'],
+  ['Лездік жылдамдық','\\vec v=\\dfrac{\\Delta\\vec r}{\\Delta t}','Орын ауыстырудың уақытқа қатынасы ($\\Delta t\\to0$)'],
+  ['Үдеу','\\vec a=\\dfrac{\\vec v-\\vec v_0}{t}','$a$ — м/с$^2$'],
+  ['Бірқалыпты түзу сызықты қозғалыс','x=x_0+v_xt,\\quad s=vt',''],
+  ['Бірқалыпты үдемелі қозғалыс: жылдамдық','v=v_0+at',''],
+  ['Бірқалыпты үдемелі қозғалыс: орын ауыстыру','s=v_0t+\\dfrac{at^2}{2},\\quad x=x_0+v_{0x}t+\\dfrac{a_xt^2}{2}',''],
+  ['Уақытсыз формула','s=\\dfrac{v^2-v_0^2}{2a},\\qquad s=\\dfrac{v_0+v}{2}\\,t',''],
+  ['Еркін түсу','v=gt,\\quad h=\\dfrac{gt^2}{2},\\quad v=\\sqrt{2gh}','$g\\approx9{,}8\\approx10$ м/с$^2$'],
+  ['Вертикаль жоғары лақтыру','t_{\\text{к}}=\\dfrac{v_0}{g},\\quad h_{\\max}=\\dfrac{v_0^2}{2g}',''],
+  ['Шеңбер бойымен қозғалыс','v=\\dfrac{2\\pi R}{T}=2\\pi R\\nu=\\omega R,\\quad \\omega=\\dfrac{2\\pi}{T}','$T$ — период (с), $\\nu$ — жиілік (Гц), $\\omega$ — бұрыштық жылдамдық (рад/с)'],
+  ['Центрге тартқыш үдеу','a_{\\text{ц}}=\\dfrac{v^2}{R}=\\omega^2R',''],
+  ['Горизонталь лақтыру','x=v_0t,\\quad y=h-\\dfrac{gt^2}{2},\\quad t=\\sqrt{\\dfrac{2h}{g}},\\quad L=v_0\\sqrt{\\dfrac{2h}{g}}',''],
+  ['Горизонтқа бұрыш жасай лақтыру','t=\\dfrac{2v_0\\sin\\alpha}{g},\\quad H=\\dfrac{v_0^2\\sin^2\\alpha}{2g},\\quad L=\\dfrac{v_0^2\\sin2\\alpha}{g}','Ең үлкен қашықтық $\\alpha=45^\\circ$ кезінде']]],
+ ['Динамика',[
+  ['Ньютонның I заңы','\\sum\\vec F=0\\ \\Rightarrow\\ \\vec v=\\text{const}','Инерциялық санақ жүйелері'],
+  ['Ньютонның II заңы','\\vec F=m\\vec a','$F$ — Н, $m$ — кг'],
+  ['Ньютонның III заңы','\\vec F_{12}=-\\vec F_{21}',''],
+  ['Бүкіләлемдік тартылыс заңы','F=G\\dfrac{m_1m_2}{r^2},\\quad G=6{,}67\\cdot10^{-11}\\ \\text{Н·м}^2/\\text{кг}^2',''],
+  ['Ауырлық күші','F_{\\text{ауыр}}=mg,\\quad g=G\\dfrac{M}{R^2},\\quad g_h=G\\dfrac{M}{(R+h)^2}',''],
+  ['Салмақ (лифт)','P=m(g+a)\\ \\text{(үдеу жоғары)},\\quad P=m(g-a)\\ \\text{(үдеу төмен)}',''],
+  ['Үйкеліс күші','F_{\\text{үйк}}=\\mu N','$\\mu$ — үйкеліс коэффициенті (өлшемсіз)'],
+  ['Серпімділік күші (Гук заңы)','F_{\\text{серп}}=k|x|','$k$ — қатаңдық (Н/м), $x$ — ұзару (м)'],
+  ['Центрге тартқыш күш','F=ma_{\\text{ц}}=\\dfrac{mv^2}{R}',''],
+  ['Бірінші ғарыштық жылдамдық','v_1=\\sqrt{gR}=\\sqrt{\\dfrac{GM}{R}}\\approx7{,}9\\ \\text{км/с}',''],
+  ['Көлбеу жазықтық','a=g(\\sin\\alpha-\\mu\\cos\\alpha),\\quad N=mg\\cos\\alpha','']]],
+ ['Статика',[
+  ['Күш моменті','M=Fd','$d$ — күш иіні (м), $M$ — Н·м'],
+  ['Иіндік ережесі','F_1l_1=F_2l_2\\quad\\Leftrightarrow\\quad \\dfrac{F_1}{F_2}=\\dfrac{l_2}{l_1}',''],
+  ['Тепе-теңдіктің I шарты','\\sum\\vec F=0','Ілгерілемелі қозғалыс жоқ'],
+  ['Тепе-теңдіктің II шарты (моменттер ережесі)','\\sum M=0','Айналмалы қозғалыс жоқ'],
+  ['Денелердің тепе-теңдігі','\\text{орнықты, орнықсыз, талғаусыз}','Масса центрі ең төмен күйде болса — орнықты тепе-теңдік']]],
+ ['Гидродинамика',[
+  ['Қысым','p=\\dfrac{F}{S}','Па $=$ Н/м$^2$'],
+  ['Сұйық қысымы','p=\\rho gh,\\quad p_{\\text{толық}}=p_0+\\rho gh',''],
+  ['Паскаль заңы (гидравликалық пресс)','\\dfrac{F_1}{S_1}=\\dfrac{F_2}{S_2}',''],
+  ['Архимед күші','F_A=\\rho_{\\text{с}}gV_{\\text{б}}',''],
+  ['Жүзу шарты','F_A=mg\\ \\Rightarrow\\ \\dfrac{V_{\\text{б}}}{V}=\\dfrac{\\rho_{\\text{дене}}}{\\rho_{\\text{с}}}',''],
+  ['Үздіксіздік теңдеуі','S_1v_1=S_2v_2',''],
+  ['Бернулли теңдеуі','p+\\dfrac{\\rho v^2}{2}+\\rho gh=\\text{const}',''],
+  ['Торричелли формуласы','v=\\sqrt{2gh}','']]]];
+function viewFormulas(){
+  app.innerHTML=`<h1>Физикалық формулалар · Механика</h1><div class="scroll row" style="margin:10px 0 18px;flex-wrap:nowrap">${FORMULAS.map(([t],i)=>`<a class="btn s" href="#formulas" data-go="fs${i}">${t}</a>`).join('')}</div>
+  <div class="grid g2">${FORMULAS.map(([t,list],i)=>`<section class="card fsec" id="fs${i}"><h2>${t}</h2>${list.map(([n,f,d])=>`<div class="fitem"><b>${esc(n)}</b><div class="k">$$${f}$$</div>${d?`<div class="mut sm">${d}</div>`:''}</div>`).join('')}</section>`).join('')}</div>`;
+  app.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth'})});
+  afterKatex(app);
+}
+/* ---------- ADMIN ---------- */
+let AD=null,adTab='overview',adCls=null;
+const tok=()=>LS.get('ubt_ad');
+async function viewAdmin(h){
+  if(!tok()){app.innerHTML=`<div class="card" style="max-width:460px;margin:0 auto"><h2>Мұғалімнің кіруі</h2><p class="mut sm">Админ панель тек мұғалімге арналған.</p><form id="af"><label class="f" for="pw">Құпиясөз</label><input id="pw" type="password" autocomplete="current-password"><button class="btn p big" style="width:100%;margin-top:14px" id="ab">Кіру</button></form></div>`;
+    $('#af').onsubmit=async e=>{e.preventDefault();$('#ab').disabled=true;try{const r=await rpc('admin_login',{p_password:$('#pw').value});if(r.error)toast(r.error,1);else{LS.set('ubt_ad',r.token);setMenu('admin');viewAdmin()}}catch(er){fail(er)}finally{$('#ab').disabled=false}};return}
+  loading();await reloadAD();if(!AD)return;renderAdmin();
+}
+async function reloadAD(){try{AD=await rpc('ad_overview',{p_token:tok()});if(!adCls||!AD.classes.find(c=>c.id===adCls))adCls=AD.classes[0]?.id||null}catch(e){fail(e);if(e.message!=='auth')app.innerHTML=`<div class="card"><h2>Қате</h2><p>${esc(e.message)}</p></div>`;AD=null}}
+const TABS=[['overview','Шолу'],['students','Сынып және оқушылар'],['tests','Тесттер'],['results','Нәтижелер мен аналитика'],['rating','Рейтинг'],['settings','Баптаулар']];
+function renderAdmin(){
+  app.innerHTML=`<div class="row" style="margin-bottom:12px"><h1 style="margin:0">Админ панель</h1><span class="sp"></span><button class="btn s" id="alo">Шығу</button></div><div class="tabs" id="atabs">${TABS.map(([k,t])=>`<button data-t="${k}" class="${adTab===k?'on':''}">${t}</button>`).join('')}</div><div id="apane"></div>`;
+  $('#atabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{adTab=b.dataset.t;renderAdmin()});
+  $('#alo').onclick=async()=>{try{await rpc('logout',{p_token:tok()})}catch(e){}LS.del('ubt_ad');location.hash='#home'};
+  ({overview:aOverview,students:aStudents,tests:aTests,results:aResults,rating:aRating,settings:aSettings})[adTab]();
+}
+const P=()=>$('#apane');
+const clsName=id=>AD.classes.find(c=>c.id===id)?.name||'Барлық сынып';
+const stName=id=>AD.students.find(s=>s.id===id)?.full_name||'—';
+function clsSelect(id='csel'){return `<select id="${id}" style="max-width:260px">${AD.classes.map(c=>`<option value="${esc(c.id)}" ${c.id===adCls?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`}
+
+function aOverview(){
+  const fin=AD.attempts.filter(a=>a.status==='finished');const avg=fin.length?Math.round(fin.reduce((s,a)=>s+ +a.pct,0)/fin.length*10)/10:0;
+  P().innerHTML=`<div class="grid g4"><div class="card stat"><b>${AD.classes.length}</b><span>Сынып</span></div><div class="card stat"><b>${AD.students.length}</b><span>Оқушы</span></div><div class="card stat"><b>${AD.tests.length}</b><span>Тест (${AD.tests.filter(t=>t.is_published).length} жарияланған)</span></div><div class="card stat"><b>${fin.length?avg+'%':'—'}</b><span>Орташа нәтиже (${fin.length} әрекет)</span></div></div>
+  <div class="grid g2" style="margin-top:16px"><div class="card"><h3>Тесттер</h3>${AD.tests.map(t=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="flex:1"><b>${esc(t.title)}</b><div class="mut sm">${esc(clsName(t.class_id))} · I: ${t.q1} сұрақ · II: ${t.q2} сұрақ · тапсырған: ${t.done}${t.active?' · қазір тапсыруда: '+t.active:''}</div></div><span class="pill ${t.is_published?'pub':'hid'}">${t.is_published?'Жарияланған':'Жасырын'}</span></div>`).join('')||'<p class="mut">Тест жоқ.</p>'}</div>
+  <div class="card"><h3>Соңғы нәтижелер</h3>${fin.slice(-8).reverse().map(a=>`<div class="row sm" style="padding:6px 0;border-bottom:1px solid var(--line)"><span style="flex:1">${esc(stName(a.student_id))}</span><span class="mut">${esc(AD.tests.find(t=>t.id===a.test_id)?.title||'')}</span><b>${a.pct}%</b></div>`).join('')||'<p class="mut">Әзірге нәтиже жоқ.</p>'}</div></div>
+  <div class="card" style="margin-top:16px"><h3>Жұмысты бастау</h3><ol class="mut" style="margin:0;padding-left:20px"><li>«Сынып және оқушылар» бөлімінен кодтарды Excel-ге жүктеп, әр оқушыға жеке беріңіз.</li><li>«Тесттер» бөлімінде механика тестін тексеріп, «Жариялау» батырмасын басыңыз.</li><li>Тест біткен соң «Нәтижелер мен аналитика» бөлімінен талдауды қараңыз.</li></ol></div>`;
+}
+
+/* students */
+function aStudents(){
+  const list=AD.students.filter(s=>s.class_id===adCls);
+  P().innerHTML=`<div class="card"><div class="row"><label class="sm mut" for="csel">Сынып:</label>${AD.classes.length?clsSelect():'<span class="mut">Сынып жоқ</span>'}<button class="btn s" id="cadd">+ Жаңа сынып</button>${adCls?'<button class="btn s" id="cren">Атауын өзгерту</button><button class="btn s d" id="cdel">Сыныпты өшіру</button>':''}</div></div>
+  ${adCls?`<div class="card" style="margin-top:16px"><div class="row" style="margin-bottom:10px"><h3 style="margin:0">Оқушылар (${list.length})</h3><span class="sp"></span><input id="ss" type="search" placeholder="Есім бойынша іздеу" style="max-width:240px"><button class="btn s p" id="sadd">+ Оқушы қосу</button><button class="btn s" id="sx">⬇ Кодтарды Excel-ге</button><button class="btn s" id="sall">Барлық кодты жаңарту</button></div>
+   <div class="scroll"><table class="stack"><thead><tr><th>№</th><th>Аты-жөні</th><th>Кіру коды</th><th class="n">Нәтиже</th><th></th></tr></thead><tbody id="stb"></tbody></table></div></div>`:''}`;
+  $('#csel')&&($('#csel').onchange=e=>{adCls=e.target.value;aStudents()});
+  $('#cadd').onclick=()=>classForm();
+  if(!adCls)return;
+  $('#cren').onclick=()=>classForm(AD.classes.find(c=>c.id===adCls));
+  $('#cdel').onclick=async()=>{if(await confirmBox(`«${clsName(adCls)}» сыныбын барлық оқушыларымен және нәтижелерімен бірге өшіресіз бе? Бұл әрекетті қайтару мүмкін емес.`,'Өшіру',1)){try{await rpc('ad_class_delete',{p_token:tok(),p_id:adCls});adCls=null;await reloadAD();renderAdmin();toast('Сынып өшірілді')}catch(e){fail(e)}}};
+  const draw=()=>{const q=$('#ss').value.trim().toLowerCase();$('#stb').innerHTML=list.filter(s=>s.full_name.toLowerCase().includes(q)).map((s,i)=>{const fin=AD.attempts.filter(a=>a.student_id===s.id&&a.status==='finished');const av=fin.length?Math.round(fin.reduce((x,a)=>x+ +a.pct,0)/fin.length):null;
+    return `<tr><td data-l="№">${list.indexOf(s)+1}</td><td data-l="Аты-жөні"><b>${esc(s.full_name)}</b>${s.locked?' <span class="pill" style="background:#3a1430;color:#ffb3c4">бұғатталған</span>':''}</td><td data-l="Код"><code style="font:700 16px Montserrat;letter-spacing:2px">${esc(s.code)}</code></td><td class="n" data-l="Нәтиже">${av==null?'—':av+'% ('+fin.length+')'}</td><td><div class="row" style="justify-content:flex-end"><button class="btn s" data-a="res" data-id="${esc(s.id)}">Нәтижелері</button><button class="btn s" data-a="ren" data-id="${esc(s.id)}">Өзгерту</button><button class="btn s" data-a="reg" data-id="${esc(s.id)}">Жаңа код</button>${s.locked?`<button class="btn s" data-a="unl" data-id="${esc(s.id)}">Ашу</button>`:''}<button class="btn s d" data-a="del" data-id="${esc(s.id)}">Өшіру</button></div></td></tr>`}).join('')||'<tr><td colspan="5" class="mut">Оқушы жоқ</td></tr>';
+    $('#stb').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>stAction(b.dataset.a,b.dataset.id))};
+  $('#ss').oninput=draw;draw();
+  $('#sadd').onclick=()=>studentForm();
+  $('#sx').onclick=()=>exportXlsx(`Кодтар_${clsName(adCls)}.xlsx`,[['Кодтар',[['№','Аты-жөні','Сынып','Кіру коды'],...list.map((s,i)=>[i+1,s.full_name,clsName(adCls),s.code])]]]).catch(fail);
+  $('#sall').onclick=async()=>{if(await confirmBox('Сыныптағы барлық оқушының кодын жаңартасыз ба? Ескі кодтар жұмыс істемей қалады.','Жаңарту',1)){try{await rpc('ad_student_regen',{p_token:tok(),p_id:null,p_class:adCls});await reloadAD();aStudents();toast('Барлық код жаңартылды')}catch(e){fail(e)}}};
+}
+function classForm(c){const m=modal(`<h3>${c?'Сынып атауын өзгерту':'Жаңа сынып'}</h3><form id="cf"><label class="f" for="cn">Сынып атауы</label><input id="cn" type="text" value="${esc(c?.name||'')}" placeholder="мысалы: 11 «А»"><div class="row" style="justify-content:flex-end;margin-top:14px"><button type="button" class="btn" id="cx">Бас тарту</button><button class="btn p">Сақтау</button></div></form>`);
+  $('#cx').onclick=closeModal;$('#cn').focus();$('#cf').onsubmit=async e=>{e.preventDefault();try{const id=await rpc('ad_class_save',{p_token:tok(),p_id:c?.id||null,p_name:$('#cn').value,p_section:c?.section||'Механика'});adCls=id;closeModal();await reloadAD();aStudents();toast('Сақталды')}catch(er){fail(er)}}}
+function studentForm(s){const m=modal(`<h3>${s?'Оқушының атын өзгерту':'Жаңа оқушы қосу'}</h3><form id="sf"><label class="f" for="sn">Аты-жөні</label><input id="sn" type="text" value="${esc(s?.full_name||'')}"><label class="f" for="sc">Сынып</label>${clsSelect('sc')}<div class="row" style="justify-content:flex-end;margin-top:14px"><button type="button" class="btn" id="sx2">Бас тарту</button><button class="btn p">Сақтау</button></div></form>`);
+  if(s)$('#sc').value=s.class_id;$('#sx2').onclick=closeModal;$('#sn').focus();
+  $('#sf').onsubmit=async e=>{e.preventDefault();try{const r=await rpc('ad_student_save',{p_token:tok(),p_id:s?.id||null,p_class:$('#sc').value,p_name:$('#sn').value});closeModal();await reloadAD();aStudents();toast(s?'Сақталды':'Оқушы қосылды. Коды: '+r.code)}catch(er){fail(er)}}}
+async function stAction(a,id){const s=AD.students.find(x=>x.id===id);
+  if(a==='ren')return studentForm(s);
+  if(a==='res')return studentResults(s);
+  try{if(a==='reg'){if(!await confirmBox(`${s.full_name} үшін жаңа код жасайсыз ба?`,'Жасау'))return;await rpc('ad_student_regen',{p_token:tok(),p_id:id,p_class:null});toast('Жаңа код жасалды')}
+   if(a==='unl'){await rpc('ad_student_unlock',{p_token:tok(),p_id:id});toast('Бұғат алынды')}
+   if(a==='del'){if(!await confirmBox(`${s.full_name} оқушысын барлық нәтижелерімен өшіресіз бе?`,'Өшіру',1))return;await rpc('ad_student_delete',{p_token:tok(),p_id:id});toast('Өшірілді')}
+   await reloadAD();aStudents()}catch(e){fail(e)}}
+function studentResults(s){const fin=AD.attempts.filter(a=>a.student_id===s.id);
+  modal(`<div class="row"><h3 style="margin:0">${esc(s.full_name)} — нәтижелер</h3><span class="sp"></span><button class="btn s" id="mx">Жабу</button></div>
+   ${lineChart(fin.filter(a=>a.status==='finished').map(a=>({label:AD.tests.find(t=>t.id===a.test_id)?.title||'',v:+a.pct})))}
+   <div class="scroll"><table><thead><tr><th>Тест</th><th>Нұсқа</th><th class="n">Дұрыс</th><th class="n">Балл</th><th class="n">%</th><th>Күні</th></tr></thead><tbody>${fin.map(a=>`<tr><td>${esc(AD.tests.find(t=>t.id===a.test_id)?.title||'')}</td><td>${a.variant===1?'I':'II'}</td><td class="n">${a.status==='finished'?a.correct+'/'+a.total:'тапсыруда'}</td><td class="n">${a.score??'—'}</td><td class="n">${a.pct??'—'}</td><td>${fmtDate(a.finished_at||a.started_at)}</td></tr>`).join('')||'<tr><td colspan="6" class="mut">Нәтиже жоқ</td></tr>'}</tbody></table></div>`);
+  $('#mx').onclick=closeModal}
+
+/* tests list */
+function aTests(){
+  P().innerHTML=`<div class="row" style="margin-bottom:14px"><h2 style="margin:0">Тесттер</h2><span class="sp"></span><button class="btn p" id="tnew">+ Жаңа тест</button></div>
+  <div class="grid">${AD.tests.map(t=>{const need=(v)=>{const q=t['q'+v];return q===20?`<span class="cnt okk">${v===1?'I':'II'}: ${q}/20</span>`:`<span class="cnt no">${v===1?'I':'II'}: ${q}/20</span>`};
+   return `<div class="card"><div class="row"><div style="flex:1 1 280px"><h3 style="margin:0 0 4px">${esc(t.title)}</h3><div class="row sm mut"><span class="pill ${t.is_published?'pub':'hid'}">${t.is_published?'Жарияланған':'Жасырын'}</span><span>${esc(clsName(t.class_id))}</span><span>⏱ ${t.duration_min} мин</span>${need(1)}${need(2)}<span>Тапсырған: ${t.done}</span>${t.starts_at?`<span>Басы: ${fmtDate(t.starts_at)}</span>`:''}${t.ends_at?`<span>Соңы: ${fmtDate(t.ends_at)}</span>`:''}</div>${t.topics?.length?`<div class="row" style="margin-top:6px">${t.topics.map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div>`:''}</div>
+    <div class="row"><button class="btn s ${t.is_published?'':'p'}" data-a="pub" data-id="${esc(t.id)}">${t.is_published?'Жасыру':'Жариялау'}</button><button class="btn s" data-a="edit" data-id="${esc(t.id)}">Өңдеу</button><button class="btn s" data-a="key" data-id="${esc(t.id)}">Жауап кілті</button><button class="btn s" data-a="res" data-id="${esc(t.id)}">Нәтижелер</button><button class="btn s" data-a="copy" data-id="${esc(t.id)}">Көшірме</button><button class="btn s d" data-a="del" data-id="${esc(t.id)}">Өшіру</button></div></div></div>`}).join('')||'<div class="card mut">Тест жоқ.</div>'}</div>`;
+  $('#tnew').onclick=()=>newTestModal();
+  P().querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>testAction(b.dataset.a,b.dataset.id));
+}
+function newTestModal(){modal(`<h3>Жаңа тест</h3><form id="nf"><label class="f" for="nt">Тест атауы</label><input id="nt" type="text" placeholder="мысалы: 10 Ә | Кинематика бойынша тест"><label class="f">Тақырыптар</label><div class="row">${TOPICS.map(t=>`<label class="chk"><input type="checkbox" value="${t}" checked> ${t}</label>`).join('')}</div><label class="f" for="ncl">Сынып</label>${clsSelect('ncl')}<p class="mut sm">Құрылым: әр нұсқада 10 A + 8 B + 2 C = 20 сұрақ. Сұрақтарды қолмен, Excel/Word файлынан немесе сұрақтар банкінен қосуға болады.</p><div class="row" style="justify-content:flex-end"><button type="button" class="btn" id="nx">Бас тарту</button><button class="btn p">Жасау</button></div></form>`);
+  $('#nx').onclick=closeModal;
+  $('#nf').onsubmit=async e=>{e.preventDefault();const topics=[...document.querySelectorAll('#nf input[type=checkbox]:checked')].map(x=>x.value);try{const id=await rpc('ad_test_save',{p_token:tok(),p:{title:$('#nt').value,topics,class_id:$('#ncl').value,duration_min:30,max_attempts:1,shuffle_questions:true,shuffle_options:true,variant_mode:'alternate',assign_mode:'class',is_published:false}});closeModal();await reloadAD();editTest(id)}catch(er){fail(er)}}}
+async function testAction(a,id){const t=AD.tests.find(x=>x.id===id);
+  try{if(a==='pub'){if(!t.is_published&&(t.q1+t.q2)===0){toast('Тестте сұрақ жоқ',1);return}await rpc('ad_test_publish',{p_token:tok(),p_id:id,p_pub:!t.is_published});toast(t.is_published?'Тест жасырылды':'Тест жарияланды. Оқушылар енді көре алады.');await reloadAD();aTests()}
+  if(a==='edit')editTest(id);
+  if(a==='key')answerKey(id);
+  if(a==='res'){adTab='results';AD._rt=id;renderAdmin()}
+  if(a==='copy'){await rpc('ad_test_copy',{p_token:tok(),p_id:id});toast('Көшірме жасалды');await reloadAD();aTests()}
+  if(a==='del'){if(!await confirmBox(`«${t.title}» тестін барлық нәтижелерімен өшіресіз бе? Қайтару мүмкін емес.`,'Өшіру',1))return;await rpc('ad_test_delete',{p_token:tok(),p_id:id});toast('Тест өшірілді');await reloadAD();aTests()}}catch(e){fail(e)}}
+async function answerKey(id){let t;try{t=await rpc('ad_test_get',{p_token:tok(),p_id:id})}catch(e){return fail(e)}
+  const sec=v=>{const qs=t.questions.filter(q=>q.variant===v);return `<h2 style="margin-top:20px">${v===1?'I':'II'} нұсқа</h2><div class="scroll"><table><thead><tr><th>№</th><th>Деңгей</th><th>Тақырып</th><th>Жауап</th><th class="n">Балл</th></tr></thead><tbody>${qs.map((q,i)=>`<tr><td>${i+1}</td><td><span class="pill ${q.level}">${q.level}</span></td><td>${esc(q.topic)}</td><td><b>${LET[q.correct]}</b></td><td class="n">${+q.points}</td></tr>`).join('')}</tbody></table></div>
+   ${qs.map((q,i)=>`<div style="padding:14px 0;border-bottom:1px solid var(--line)"><div class="row"><b>${i+1}.</b><span class="pill ${q.level}">${q.level}</span><span class="pill">${esc(q.topic)}</span></div><div style="margin-top:6px">${rich(q.body)}</div>${q.image?`<img class="qimg" alt="" src="${esc(q.image)}">`:''}<div class="grid g2" style="gap:6px;margin-top:6px">${q.options.map((o,k)=>`<div class="${k===q.correct?'ok':''}">${LET[k]}) ${rich(o)}${k===q.correct?' ✓':''}</div>`).join('')}</div>${q.solution?`<div class="sol"><b>Шығарылу жолы:</b> ${rich(q.solution)}</div>`:''}${q.formulas?`<div class="mut sm" style="margin-top:6px"><b>Қолданылған формулалар:</b> ${rich(q.formulas)}</div>`:''}</div>`).join('')}`};
+  modal(`<div class="row noprint"><h3 style="margin:0">Жауап кілті (тек мұғалімге)</h3><span class="sp"></span><button class="btn s" id="kp">🖨 Басып шығару</button><button class="btn s" id="kx">⬇ Excel</button><button class="btn s" id="kc">Жабу</button></div><h2>${esc(t.title)}</h2>${sec(1)}${sec(2)}`,1);
+  $('#kc').onclick=closeModal;$('#kp').onclick=()=>window.print();
+  $('#kx').onclick=()=>exportXlsx('Жауап_кілті.xlsx',[['Кілт',[['Нұсқа','№','Деңгей','Тақырып','Дұрыс жауап','Балл','Сұрақ','Шешуі','Формулалар'],...[1,2].flatMap(v=>t.questions.filter(q=>q.variant===v).map((q,i)=>[v===1?'I':'II',i+1,q.level,q.topic,LET[q.correct],+q.points,q.body,(q.solution||'').replace(/<br>/g,' '),q.formulas||'']))]]]).catch(fail)}
+/* test editor */
+let ED=null,edV=1;
+async function editTest(id){try{ED=await rpc('ad_test_get',{p_token:tok(),p_id:id})}catch(e){return fail(e)}edV=1;adTab='tests';renderEditor()}
+const dtLocal=d=>{if(!d)return'';const x=new Date(d);const p=n=>String(n).padStart(2,'0');return `${x.getFullYear()}-${p(x.getMonth()+1)}-${p(x.getDate())}T${p(x.getHours())}:${p(x.getMinutes())}`};
+function renderEditor(){
+  const t=ED;$('#atabs')&&$('#atabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==='tests'));
+  const cnt=v=>{const q=t.questions.filter(x=>x.variant===v);return {A:q.filter(x=>x.level==='A').length,B:q.filter(x=>x.level==='B').length,C:q.filter(x=>x.level==='C').length,n:q.length}};
+  const c=cnt(edV),need={A:10,B:8,C:2};
+  const studs=AD.students.filter(s=>!t.class_id||s.class_id===t.class_id);
+  P().innerHTML=`<div class="row" style="margin-bottom:12px"><button class="btn s" id="eb">← Тесттер тізімі</button><h2 style="margin:0;flex:1">${esc(t.title)}</h2><button class="btn p" id="es">💾 Сақтау</button></div>
+  <details class="card" ${t.questions.length?'':'open'}><summary style="cursor:pointer;font-weight:700">Тест баптаулары</summary>
+   <div class="grid g2"><div><label class="f" for="e_title">Атауы</label><input id="e_title" type="text" value="${esc(t.title)}"></div><div><label class="f" for="e_cls">Сынып</label><select id="e_cls"><option value="">Барлық сынып</option>${AD.classes.map(c=>`<option value="${esc(c.id)}" ${c.id===t.class_id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div></div>
+   <label class="f" for="e_desc">Сипаттама (оқушыларға көрінеді)</label><input id="e_desc" type="text" value="${esc(t.description||'')}">
+   <label class="f">Тақырыптар</label><div class="row">${TOPICS.map(x=>`<label class="chk"><input type="checkbox" class="e_top" value="${x}" ${t.topics.includes(x)?'checked':''}> ${x}</label>`).join('')}</div>
+   <div class="grid g4"><div><label class="f" for="e_dur">Уақыт (минут)</label><input id="e_dur" type="number" min="1" max="600" value="${t.duration_min}"></div><div><label class="f" for="e_max">Тапсыру саны</label><input id="e_max" type="number" min="1" max="50" value="${t.max_attempts}"></div><div><label class="f" for="e_st">Басталу уақыты</label><input id="e_st" type="datetime-local" value="${dtLocal(t.starts_at)}"></div><div><label class="f" for="e_en">Аяқталу уақыты</label><input id="e_en" type="datetime-local" value="${dtLocal(t.ends_at)}"></div></div>
+   <div class="grid g2"><div><label class="f" for="e_vm">Нұсқаларды бөлу</label><select id="e_vm"><option value="alternate">Кезектесіп: тізім бойынша тақ — I, жұп — II</option><option value="random">Кездейсоқ</option><option value="1">Барлығына I нұсқа</option><option value="2">Барлығына II нұсқа</option></select></div><div><label class="f" for="e_am">Қолжетімділік</label><select id="e_am"><option value="class">Сыныптың барлық оқушысына</option><option value="selected">Таңдалған оқушыларға ғана (жеке/топтық)</option></select></div></div>
+   <div id="e_asg" class="${t.assign_mode==='selected'?'':'hide'}"><label class="f">Оқушылар</label><div class="row">${studs.map(s=>`<label class="chk"><input type="checkbox" class="e_as" value="${esc(s.id)}" ${t.assignees.includes(s.id)?'checked':''}> ${esc(s.full_name)}</label>`).join('')}</div></div>
+   <div class="row" style="margin-top:8px"><label class="chk"><input type="checkbox" id="e_sq" ${t.shuffle_questions?'checked':''}> Сұрақ ретін араластыру</label><label class="chk"><input type="checkbox" id="e_so" ${t.shuffle_options?'checked':''}> Жауап ретін араластыру</label><label class="chk"><input type="checkbox" id="e_rv" ${t.allow_review?'checked':''}> Тесттен кейін қателерді талдауға рұқсат беру</label><label class="chk"><input type="checkbox" id="e_pub" ${t.is_published?'checked':''}> Жарияланған</label></div>
+  </details>
+  <div class="card" style="margin-top:16px"><div class="row"><div class="tabs" style="margin:0"><button data-v="1" class="${edV===1?'on':''}">I нұсқа (${cnt(1).n})</button><button data-v="2" class="${edV===2?'on':''}">II нұсқа (${cnt(2).n})</button></div><span class="sp"></span>${['A','B','C'].map(l=>`<span class="cnt ${c[l]===need[l]?'okk':'no'}">${l}: ${c[l]}/${need[l]}</span>`).join('')}</div>
+   <div class="row" style="margin-top:12px"><button class="btn s p" id="eadd">+ Сұрақ қосу</button><button class="btn s" id="ebank">Сұрақтар банкінен</button><button class="btn s" id="eimp">⬆ Excel / Word-тан жүктеу</button><button class="btn s" id="etpl">⬇ Excel үлгісі</button><button class="btn s" id="ekey">Жауап кілті</button></div>
+   <div id="eqs"></div><button class="btn p" id="es2" style="margin-top:10px">💾 Сақтау</button></div>`;
+  $('#e_vm').value=t.variant_mode;$('#e_am').value=t.assign_mode;$('#e_am').onchange=e=>$('#e_asg').classList.toggle('hide',e.target.value!=='selected');
+  $('#eb').onclick=async()=>{await reloadAD();aTests()};
+  P().querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{readForm();edV=+b.dataset.v;renderEditor()});
+  $('#es').onclick=$('#es2').onclick=saveTest;
+  $('#eadd').onclick=()=>{readForm();const lv=c.A<10?'A':c.B<8?'B':'C';ED.questions.push({variant:edV,level:lv,topic:ED.topics[0]||'Кинематика',body:'',options:['','','',''],correct:0,points:{A:1,B:2,C:3}[lv],solution:'',formulas:'',image:null,_open:true});renderEditor();const all=document.querySelectorAll('.qed');all[all.length-1]?.scrollIntoView({behavior:'smooth'})};
+  $('#ebank').onclick=()=>{readForm();bankModal()};$('#eimp').onclick=()=>{readForm();importModal()};$('#etpl').onclick=()=>downloadTemplate();$('#ekey').onclick=()=>{if(ED.id)answerKey(ED.id)};
+  drawQs();
+}
+function drawQs(){
+  const qs=ED.questions.map((q,i)=>({q,i})).filter(x=>x.q.variant===edV).sort((a,b)=>'ABC'.indexOf(a.q.level)-'ABC'.indexOf(b.q.level));
+  $('#eqs').innerHTML=qs.map(({q,i},n)=>`<div class="qed" data-i="${i}"><div class="row"><b>${n+1}.</b><span class="pill ${q.level}">${q.level}</span><span class="pill">${esc(q.topic)}</span><span class="sm mut" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(q.body.slice(0,90))}</span><button class="btn s" data-t="tog">${q._open?'Жабу':'Өңдеу'}</button><button class="btn s" data-t="up" title="Жоғары">↑</button><button class="btn s" data-t="dn" title="Төмен">↓</button><button class="btn s d" data-t="del">Өшіру</button></div>
+   ${q._open?`<div class="grid g4" style="margin-top:8px"><div><label class="f">Деңгей</label><select data-f="level">${['A','B','C'].map(l=>`<option ${q.level===l?'selected':''}>${l}</option>`).join('')}</select></div><div><label class="f">Тақырып</label><select data-f="topic">${TOPICS.concat(TOPICS.includes(q.topic)?[]:[q.topic]).map(x=>`<option ${q.topic===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div><div><label class="f">Балл</label><input type="number" min="0" step="0.5" data-f="points" value="${+q.points}"></div><div><label class="f">Нұсқа</label><select data-f="variant"><option value="1" ${q.variant===1?'selected':''}>I</option><option value="2" ${q.variant===2?'selected':''}>II</option></select></div></div>
+   <label class="f">Сұрақ мәтіні (формула: $...$, мысалы $v=\\dfrac{s}{t}$)</label><textarea data-f="body">${esc(q.body)}</textarea><div class="preview" data-p="body"></div>
+   <label class="f">Сурет / график / сызба</label><div class="row">${q.image?`<img src="${esc(q.image)}" alt="" style="max-height:120px;border-radius:8px;background:#fff"><button class="btn s d" data-t="rmimg">Суретті алып тастау</button>`:''}<input type="file" accept="image/*" data-t="img"></div>
+   <label class="f">Жауап нұсқалары (дұрыс жауапты белгілеңіз)</label><div class="opts">${q.options.map((o,k)=>`<div class="o"><label class="chk" title="Дұрыс жауап"><input type="radio" name="cr${i}" value="${k}" ${q.correct===k?'checked':''}><b>${LET[k]}</b></label><input type="text" data-o="${k}" value="${esc(o)}"></div>`).join('')}</div>
+   <label class="f">Толық шығарылу жолы (тек мұғалімге)</label><textarea data-f="solution">${esc(q.solution||'')}</textarea>
+   <label class="f">Қолданылған формулалар</label><input type="text" data-f="formulas" value="${esc(q.formulas||'')}">`:''}</div>`).join('')||'<p class="mut" style="margin-top:12px">Бұл нұсқада сұрақ жоқ.</p>';
+  $('#eqs').querySelectorAll('.qed').forEach(el=>{const i=+el.dataset.i,q=ED.questions[i];
+    el.querySelectorAll('[data-t]').forEach(b=>{const t=b.dataset.t;if(t==='img'){b.onchange=async()=>{const f=b.files[0];if(!f)return;try{readForm();q.image=await resizeImage(f,900);renderEditor()}catch(e){fail(e)}};return}
+      b.onclick=()=>{readForm();if(t==='tog')q._open=!q._open;if(t==='del'){ED.questions.splice(i,1)}if(t==='rmimg')q.image=null;
+        if(t==='up'||t==='dn'){const same=ED.questions.map((x,j)=>j).filter(j=>ED.questions[j].variant===q.variant&&ED.questions[j].level===q.level);const p=same.indexOf(i),o=same[p+(t==='up'?-1:1)];if(o!=null){[ED.questions[i],ED.questions[o]]=[ED.questions[o],ED.questions[i]]}}
+        renderEditor()}});
+    const body=el.querySelector('[data-f=body]');if(body){const pv=el.querySelector('[data-p=body]');const up=()=>{pv.innerHTML=rich(body.value);afterKatex(pv)};body.oninput=up;up()}});
+}
+function readForm(){if(!$('#e_title'))return;const t=ED;
+  Object.assign(t,{title:$('#e_title').value,class_id:$('#e_cls').value||null,description:$('#e_desc').value,topics:[...document.querySelectorAll('.e_top:checked')].map(x=>x.value),duration_min:+$('#e_dur').value||30,max_attempts:+$('#e_max').value||1,
+   starts_at:$('#e_st').value?new Date($('#e_st').value).toISOString():null,ends_at:$('#e_en').value?new Date($('#e_en').value).toISOString():null,variant_mode:$('#e_vm').value,assign_mode:$('#e_am').value,assignees:[...document.querySelectorAll('.e_as:checked')].map(x=>x.value),
+   shuffle_questions:$('#e_sq').checked,shuffle_options:$('#e_so').checked,allow_review:$('#e_rv').checked,is_published:$('#e_pub').checked});
+  document.querySelectorAll('.qed').forEach(el=>{const q=ED.questions[+el.dataset.i];if(!q||!el.querySelector('[data-f=body]'))return;
+    el.querySelectorAll('[data-f]').forEach(f=>{let v=f.value;if(f.dataset.f==='points')v=+v;if(f.dataset.f==='variant')v=+v;q[f.dataset.f]=v});
+    el.querySelectorAll('[data-o]').forEach(f=>q.options[+f.dataset.o]=f.value);const r=el.querySelector('input[type=radio]:checked');if(r)q.correct=+r.value})}
+async function saveTest(){readForm();const t=ED;
+  const bad=t.questions.findIndex(q=>!q.body.trim()||q.options.some(o=>!String(o).trim()));if(bad>=0){toast(`${t.questions[bad].variant===1?'I':'II'} нұсқа: сұрақ мәтіні немесе жауап нұсқасы бос`,1);edV=t.questions[bad].variant;t.questions[bad]._open=true;renderEditor();return}
+  if(t.starts_at&&t.ends_at&&new Date(t.ends_at)<=new Date(t.starts_at)){toast('Аяқталу уақыты басталу уақытынан кейін болуы керек',1);return}
+  const ord={1:0,2:0};const payload={...t,questions:t.questions.map(q=>({id:q.id||null,variant:q.variant,level:q.level,topic:q.topic,ord:++ord[q.variant],body:q.body,image:q.image||'',options:q.options.map(String),correct:q.correct,points:q.points,solution:q.solution,formulas:q.formulas}))};
+  delete payload.assignees_;try{const id=await rpc('ad_test_save',{p_token:tok(),p:payload});const open=new Set(t.questions.map((q,i)=>q._open?i:-1));ED=await rpc('ad_test_get',{p_token:tok(),p_id:id});ED.questions.forEach((q,i)=>{if(open.has(i))q._open=true});await reloadAD();renderEditor();toast('Тест сақталды')}catch(e){fail(e)}}
+async function bankModal(){let all;try{all=await rpc('ad_bank',{p_token:tok(),p_topic:null})}catch(e){return fail(e)}
+  const m=modal(`<div class="row"><h3 style="margin:0">Сұрақтар банкі</h3><span class="sp"></span><button class="btn s" id="bx">Жабу</button></div><div class="row" style="margin:10px 0"><select id="bt" style="max-width:200px"><option value="">Барлық тақырып</option>${TOPICS.map(t=>`<option>${t}</option>`).join('')}</select><select id="bl" style="max-width:160px"><option value="">Барлық деңгей</option><option>A</option><option>B</option><option>C</option></select><input id="bq" type="search" placeholder="Іздеу" style="max-width:220px"><span class="sp"></span><button class="btn p s" id="bok">Таңдалғанды ${edV===1?'I':'II'} нұсқаға қосу</button></div><div id="bl2"></div>`,1);
+  const draw=()=>{const t=$('#bt').value,l=$('#bl').value,q=$('#bq').value.toLowerCase();$('#bl2').innerHTML=all.map((x,i)=>({x,i})).filter(({x})=>(!t||x.topic===t)&&(!l||x.level===l)&&(!q||x.body.toLowerCase().includes(q))).map(({x,i})=>`<label class="chk" style="align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)"><input type="checkbox" value="${i}"><span><span class="pill ${x.level}">${x.level}</span> <span class="pill">${esc(x.topic)}</span> <span class="mut sm">${esc(x.test)} · ${x.variant===1?'I':'II'}</span><br>${rich(x.body)}</span></label>`).join('')||'<p class="mut">Сұрақ табылмады</p>';afterKatex($('#bl2'))};
+  ['bt','bl'].forEach(k=>$('#'+k).onchange=draw);$('#bq').oninput=draw;draw();$('#bx').onclick=closeModal;
+  $('#bok').onclick=()=>{const sel=[...document.querySelectorAll('#bl2 input:checked')].map(x=>all[+x.value]);sel.forEach(x=>ED.questions.push({variant:edV,level:x.level,topic:x.topic,body:x.body,options:x.options,correct:x.correct,points:+x.points,solution:x.solution,formulas:x.formulas,image:x.image}));closeModal();renderEditor();toast(sel.length+' сұрақ қосылды. Сақтауды ұмытпаңыз.')}}
+const TPL_HEAD=['Нұсқа (1/2)','Деңгей (A/B/C)','Тақырып','Сұрақ','A','B','C','D','Дұрыс жауап (A/B/C/D)','Балл','Шешуі','Формулалар'];
+function downloadTemplate(){exportXlsx('Сұрақтар_үлгісі.xlsx',[['Сұрақтар',[TPL_HEAD,[1,'A','Кинематика','Автомобиль 72 км/сағ жылдамдықпен 10 с ішінде қанша жол жүреді?','720 м','200 м','72 м','20 м','B',1,'v=20 м/с, s=vt=200 м','$s=vt$'],[2,'B','Динамика','Массасы 2 кг денеге 10 Н күш әсер етеді. Үдеуі:','0,2 м/с²','5 м/с²','20 м/с²','12 м/с²','B',2,'a=F/m=5 м/с²','$a=F/m$']]]]).catch(fail)}
+function importModal(){modal(`<div class="row"><h3 style="margin:0">Сұрақтарды файлдан жүктеу</h3><span class="sp"></span><button class="btn s" id="ix">Жабу</button></div>
+  <p class="mut sm"><b>Excel (.xlsx):</b> «Excel үлгісі» бойынша бағандар: ${TPL_HEAD.join(' · ')}.</p>
+  <p class="mut sm"><b>Word (.docx):</b> әр сұрақ бос жолмен бөлінеді. Үлгі:<br><code>1. [A] [Кинематика] Сұрақ мәтіні<br>A) жауап<br>B) жауап<br>C) жауап<br>D) жауап<br>Жауап: B<br>Шешуі: ...</code><br>«[A]» деңгейі мен «[Кинематика]» тақырыбы міндетті емес.</p>
+  <label class="f" for="iv">Қай нұсқаға (Excel-де «Нұсқа» бағаны болса, сол қолданылады)</label><select id="iv" style="max-width:200px"><option value="1">I нұсқа</option><option value="2">II нұсқа</option></select>
+  <label class="f" for="if">Файл</label><input id="if" type="file" accept=".xlsx,.xls,.csv,.docx"><div id="ir" class="mut" style="margin-top:10px"></div>`);
+  $('#iv').value=edV;$('#ix').onclick=closeModal;
+  $('#if').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#ir').textContent='Оқылуда…';const dv=+$('#iv').value;
+    try{const buf=await f.arrayBuffer();let qs=[];
+     if(/\.docx$/i.test(f.name)){const M=await MAMMOTH();const {value}=await M.extractRawText({arrayBuffer:buf});qs=parseWord(value,dv)}
+     else{const X=await XLSXlib();const wb=X.read(buf,{type:'array'});const rows=X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});qs=rows.slice(1).filter(r=>String(r[3]).trim()).map(r=>{const lv=String(r[1]).trim().toUpperCase();const L=['A','B','C'].includes(lv)?lv:'A';return {variant:String(r[0]).trim()==='2'||/II/i.test(r[0])?2:String(r[0]).trim()==='1'?1:dv,level:L,topic:String(r[2]).trim()||ED.topics[0]||'Кинематика',body:String(r[3]),options:[r[4],r[5],r[6],r[7]].map(String),correct:Math.max(0,'ABCDАВСД'.indexOf(String(r[8]).trim().toUpperCase()[0])%4),points:+r[9]||{A:1,B:2,C:3}[L],solution:String(r[10]||''),formulas:String(r[11]||''),image:null}})}
+     if(!qs.length){$('#ir').textContent='Сұрақ табылмады. Файл пішімін тексеріңіз.';return}
+     ED.questions.push(...qs);closeModal();renderEditor();toast(qs.length+' сұрақ жүктелді. Тексеріп, «Сақтау» батырмасын басыңыз.')}catch(er){$('#ir').textContent='Қате: '+er.message}}}
+function parseWord(text,dv){const blocks=text.replace(/\r/g,'').split(/\n\s*\n(?=\s*\d+[.)])/);const out=[];
+  for(const b of blocks){const lines=b.split('\n').map(s=>s.trim()).filter(Boolean);if(lines.length<5)continue;let head=lines[0].replace(/^\d+[.)]\s*/,'');let level='A',topic=ED.topics[0]||'Кинематика';
+    head=head.replace(/\[(A|B|C|А|В|С)\]/i,(m,l)=>{level={'А':'A','В':'B','С':'C'}[l.toUpperCase()]||l.toUpperCase();return ''}).replace(/\[([^\]]+)\]/,(m,t)=>{topic=t.trim();return ''}).trim();
+    const opts=[],body=[head];let correct=0,sol='',form='';
+    for(const l of lines.slice(1)){let m;if((m=l.match(/^([A-DАВСД])[).]\s*(.*)$/i))&&opts.length<4)opts.push(m[2]);else if((m=l.match(/^(Жауап|Дұрыс жауап)\s*[:：]\s*([A-DАВСД])/i)))correct='ABCDАВСД'.indexOf(m[2].toUpperCase())%4;else if((m=l.match(/^Шешуі\s*[:：]\s*(.*)$/i)))sol=m[1];else if((m=l.match(/^Формулалар?\s*[:：]\s*(.*)$/i)))form=m[1];else if(!opts.length)body.push(l);else if(sol)sol+='<br>'+l}
+    if(opts.length===4)out.push({variant:dv,level,topic,body:body.join('\n'),options:opts,correct,points:{A:1,B:2,C:3}[level],solution:sol,formulas:form,image:null})}
+  return out}
+/* results & analytics */
+const REC={A:'Теория мен формулаларды қайталау (A деңгей қателері көп)',B:'Есеп шығару дағдыларын дамыту (B деңгей қателері көп)',C:'Күрделі, көп кезеңді есептерді талдау (C деңгей қателері көп)'};
+async function aResults(){
+  if(!AD.tests.length){P().innerHTML='<div class="card mut">Тест жоқ.</div>';return}
+  const tid=AD._rt&&AD.tests.find(t=>t.id===AD._rt)?AD._rt:AD.tests[0].id;AD._rt=tid;
+  P().innerHTML=`<div class="card row"><label class="sm mut" for="rt">Тест:</label><select id="rt" style="max-width:420px">${AD.tests.map(t=>`<option value="${esc(t.id)}" ${t.id===tid?'selected':''}>${esc(t.title)}</option>`).join('')}</select><span class="sp"></span><label class="chk"><input type="checkbox" id="anon"> Экспортта оқушыларды №1, №2… деп кодтау</label><button class="btn s p" id="rx">⬇ Excel</button><button class="btn s" id="rr">⟳ Жаңарту</button></div><div id="rbody"><div class="loader"><i></i></div></div>`;
+  $('#rt').onchange=e=>{AD._rt=e.target.value;aResults()};$('#rr').onclick=aResults;
+  let R;try{R=await rpc('ad_results',{p_token:tok(),p_test:tid})}catch(e){return fail(e)}
+  const qById=Object.fromEntries(R.questions.map(q=>[q.id,q]));const qNum={};[1,2].forEach(v=>R.questions.filter(q=>q.variant===v).forEach((q,i)=>qNum[q.id]=(v===1?'I':'II')+'-'+(i+1)));
+  const fin=R.attempts.filter(a=>a.status==='finished'),act=R.attempts.filter(a=>a.status==='active');
+  const best={};fin.forEach(a=>{const p=a.max>0?100*a.score/a.max:0;a.p=Math.round(p*10)/10;if(!best[a.student_id]||a.p>best[a.student_id].p)best[a.student_id]=a});
+  const B=Object.values(best);const avg=B.length?Math.round(B.reduce((s,a)=>s+a.p,0)/B.length*10)/10:0;
+  const lv={},tp={},qs={};B.forEach(a=>Object.entries(a.detail||{}).forEach(([qid,d])=>{const c=d.c?1:0;(lv[d.l]??={c:0,n:0});lv[d.l].c+=c;lv[d.l].n++;(tp[d.t]??={c:0,n:0});tp[d.t].c+=c;tp[d.t].n++;(qs[qid]??={c:0,n:0});qs[qid].c+=c;qs[qid].n++}));
+  const qrows=Object.entries(qs).filter(([id])=>qById[id]).map(([id,v])=>({id,q:qById[id],p:pct(v.c,v.n),n:v.n}));const worst=qrows.slice().sort((a,b)=>a.p-b.p).slice(0,5);
+  const groups=[['Жоғары деңгей (80–100%)','ok',a=>a.p>=80],['Орта деңгей (50–79%)','warn',a=>a.p>=50&&a.p<80],['Төмен деңгей (0–49%)','bad',a=>a.p<50]].map(([n,c,f])=>{const m=B.filter(f);const l={},t={};m.forEach(a=>Object.values(a.detail||{}).forEach(d=>{(l[d.l]??={c:0,n:0});l[d.l].c+=d.c?1:0;l[d.l].n++;(t[d.t]??={c:0,n:0});t[d.t].c+=d.c?1:0;t[d.t].n++}));
+    const wl=Object.entries(l).map(([k,v])=>[k,pct(v.c,v.n)]).sort((a,b)=>a[1]-b[1]);const wt=Object.entries(t).map(([k,v])=>[k,pct(v.c,v.n)]).sort((a,b)=>a[1]-b[1]);
+    let rec=[];if(m.length){if(wl[0]&&wl[0][1]<80)rec.push(REC[wl[0][0]]);if(wt[0]&&wt[0][1]<80)rec.push(`«${wt[0][0]}» тақырыбын қайталау (${wt[0][1]}%)`);if(wt[1]&&wt[1][1]<60)rec.push(`«${wt[1][0]}» тақырыбына қосымша есептер (${wt[1][1]}%)`);if(!rec.length)rec.push('Күрделі ҰБТ есептерімен жұмысты жалғастыру, олимпиадалық тапсырмалар беру')}
+    return {n,c,m,rec}});
+  const classStudents=AD.students.filter(s=>!R.test.class_id||s.class_id===R.test.class_id);const notTaken=classStudents.filter(s=>!R.attempts.some(a=>a.student_id===s.id));
+  const dist=[0,0,0,0,0];B.forEach(a=>dist[Math.min(4,Math.floor(a.p/20))]++);const dmax=Math.max(1,...dist);
+  $('#rbody').innerHTML=`<div class="grid g4" style="margin-top:16px"><div class="card stat"><b>${B.length?avg+'%':'—'}</b><span>Сыныптың орташа нәтижесі</span></div><div class="card stat"><b>${B.length}/${classStudents.length}</b><span>Тапсырған оқушы</span></div><div class="card stat"><b>${act.length}</b><span>Қазір тапсыруда</span></div><div class="card stat"><b>${B.length?Math.max(...B.map(a=>a.p))+'%':'—'}</b><span>Ең жоғары нәтиже</span></div></div>
+  ${!B.length?'<div class="card mut" style="margin-top:16px">Әзірге аяқталған нәтиже жоқ. Оқушылар тапсырған соң аналитика автоматты түрде есептеледі.</div>':`
+  <div class="grid g3" style="margin-top:16px"><div class="card"><h3>Нәтижелердің таралуы</h3><div style="display:flex;align-items:flex-end;gap:8px;height:160px">${dist.map((d,i)=>`<div style="flex:1;text-align:center"><div class="sm">${d}</div><div style="height:${d/dmax*120}px;min-height:2px;border-radius:8px 8px 0 0;background:${i<2?'#ff5c7a':i<4?'#ffc65c':'#2fd68a'}"></div><div class="sm mut">${i*20}–${i*20+20}</div></div>`).join('')}</div></div>
+   <div class="card"><h3>Деңгейлер бойынша орташа</h3>${hbars(Object.fromEntries(Object.entries(lv).map(([k,v])=>[k+' деңгей',v])),['A деңгей','B деңгей','C деңгей'])}</div>
+   <div class="card"><h3>Тақырыптар бойынша білім деңгейі</h3>${hbars(tp,TOPICS.concat(Object.keys(tp).filter(k=>!TOPICS.includes(k))))}</div></div>
+  <div class="card" style="margin-top:16px"><h3>Ең көп қате кеткен 5 сұрақ</h3>${worst.map((w,i)=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="row"><b>${i+1}.</b><span class="pill">${qNum[w.id]}</span><span class="pill ${w.q.level}">${w.q.level}</span><span class="pill">${esc(w.q.topic)}</span><span class="sp"></span><b class="bad">${Math.round(100-w.p)}% қате</b></div><div class="sm" style="margin-top:4px">${rich(w.q.body)}</div></div>`).join('')}</div>
+  <div class="grid g3" style="margin-top:16px">${groups.map(g=>`<div class="card"><h3 class="${g.c}">${g.n}</h3><div style="font:800 28px Montserrat">${g.m.length} оқушы</div><div class="sm" style="margin:8px 0">${g.m.map(a=>esc(a.name)+' ('+a.p+'%)').join(', ')||'<span class="mut">—</span>'}</div>${g.m.length?`<b class="sm">Келесі сабаққа ұсыныс:</b><ul class="sm" style="margin:4px 0;padding-left:18px">${g.rec.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}</div>`).join('')}</div>
+  <div class="card" style="margin-top:16px"><h3>Әр сұраққа дұрыс жауап берген оқушылар пайызы</h3><div class="grid g2">${[1,2].map(v=>`<div><b>${v===1?'I':'II'} нұсқа</b>${R.questions.filter(q=>q.variant===v&&qs[q.id]).map(q=>`<div class="hbar"><span>${qNum[q.id]} <span class="pill ${q.level}" style="padding:1px 6px">${q.level}</span></span><div class="bar"><i style="width:${pct(qs[q.id].c,qs[q.id].n)}%"></i></div><b class="n">${pct(qs[q.id].c,qs[q.id].n)}%</b></div>`).join('')||'<p class="mut sm">Бұл нұсқаны ешкім тапсырмады</p>'}</div>`).join('')}</div></div>`}
+  <div class="card" style="margin-top:16px"><h3>Оқушылардың жеке нәтижелері</h3><div class="scroll"><table class="stack"><thead><tr><th>Оқушы</th><th>Нұсқа</th><th>Күйі</th><th class="n">Дұрыс</th><th class="n">Балл</th><th class="n">%</th><th class="n">Уақыт</th><th></th></tr></thead><tbody>
+  ${R.attempts.map(a=>{const p=a.max>0?Math.round(1000*a.score/a.max)/10:null;const [g,gc]=p==null?['','']:groupOf(p);return `<tr><td data-l="Оқушы"><b>${esc(a.name)}</b></td><td data-l="Нұсқа">${a.variant===1?'I':'II'}</td><td data-l="Күйі">${a.status==='finished'?`<span class="${gc}">${g}</span>`:'<span class="warn">Тапсыруда</span>'}</td><td class="n" data-l="Дұрыс">${a.status==='finished'?a.correct+'/'+a.total:Object.keys(a.answers||{}).length+' жауап'}</td><td class="n" data-l="Балл">${a.score??'—'}${a.max?' / '+a.max:''}</td><td class="n" data-l="%"><b>${p??'—'}</b></td><td class="n" data-l="Уақыт">${a.finished_at?fmtSecs((new Date(a.finished_at)-new Date(a.started_at))/1000):'—'}</td><td><div class="row" style="justify-content:flex-end">${a.status==='finished'?`<button class="btn s" data-a="det" data-id="${esc(a.id)}">Жауаптары</button>`:`<button class="btn s" data-a="fin" data-id="${esc(a.id)}">Аяқтату</button>`}<button class="btn s" data-a="re" data-id="${esc(a.student_id)}">Қайта тапсыруға рұқсат</button><button class="btn s d" data-a="del" data-id="${esc(a.id)}">Өшіру</button></div></td></tr>`}).join('')}
+  ${notTaken.map(s=>`<tr><td data-l="Оқушы">${esc(s.full_name)}</td><td></td><td data-l="Күйі" class="mut">Тапсырмаған</td><td></td><td></td><td></td><td></td><td></td></tr>`).join('')}</tbody></table></div>
+  ${Object.keys(R.extra||{}).length?`<p class="mut sm">Қосымша рұқсат берілгендер: ${Object.entries(R.extra).map(([id,n])=>esc(stName(id))+' (+'+n+')').join(', ')}</p>`:''}</div>`;
+  afterKatex($('#rbody'));
+  $('#rbody').querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const id=b.dataset.id;try{
+    if(b.dataset.a==='det'){const a=R.attempts.find(x=>x.id===id);modal(`<div class="row"><h3 style="margin:0">${esc(a.name)} — ${a.variant===1?'I':'II'} нұсқа, ${a.correct}/${a.total}</h3><span class="sp"></span><button class="btn s" id="dx">Жабу</button></div><div class="scroll"><table><thead><tr><th>№</th><th>Деңгей</th><th>Тақырып</th><th>Жауабы</th><th>Дұрыс</th><th></th></tr></thead><tbody>${R.questions.filter(q=>q.variant===a.variant).map(q=>{const d=(a.detail||{})[q.id]||{};return `<tr><td>${qNum[q.id]}</td><td><span class="pill ${q.level}">${q.level}</span></td><td>${esc(q.topic)}</td><td>${d.a==null?'—':LET[d.a]}</td><td>${LET[d.k??q.correct]}</td><td>${d.c?'<span class="ok">✓</span>':'<span class="bad">✗</span>'}</td></tr>`}).join('')}</tbody></table></div>`);$('#dx').onclick=closeModal;return}
+    if(b.dataset.a==='re'){await rpc('ad_grant_retake',{p_token:tok(),p_test:tid,p_student:id});toast(stName(id)+': қайта тапсыруға +1 рұқсат берілді')}
+    if(b.dataset.a==='fin'){if(!await confirmBox('Бұл әрекетті қазір аяқтатып, бағалайсыз ба?','Аяқтату'))return;await rpc('ad_attempt_finish',{p_token:tok(),p_attempt:id});toast('Аяқталды')}
+    if(b.dataset.a==='del'){if(!await confirmBox('Бұл нәтижені өшіресіз бе? Оқушы тестті қайта тапсыра алады.','Өшіру',1))return;await rpc('ad_attempt_delete',{p_token:tok(),p_attempt:id});toast('Нәтиже өшірілді')}
+    await reloadAD();aResults()}catch(e){fail(e)}});
+  $('#rx').onclick=()=>{const anon=$('#anon').checked;const nm=new Map();classStudents.forEach((s,i)=>nm.set(s.id,'№'+(i+1)));const N=a=>anon?(nm.get(a.student_id)||'№?'):a.name;
+    exportXlsx(`Нәтижелер_${R.test.title.replace(/[\\/:*?"<>|]/g,'')}.xlsx`,[
+     ['Нәтижелер',[['Оқушы','Нұсқа','Күйі','Дұрыс','Барлығы','Балл','Макс. балл','%','Деңгей тобы','Басталды','Аяқталды'],...R.attempts.map(a=>{const p=a.max>0?Math.round(1000*a.score/a.max)/10:'';return [N(a),a.variant===1?'I':'II',a.status==='finished'?'Аяқталды':'Тапсыруда',a.correct??'',a.total??'',a.score??'',a.max??'',p,p===''?'':groupOf(p)[0],fmtDate(a.started_at),fmtDate(a.finished_at)]})]],
+     ['Сұрақтар',[['Сұрақ','Деңгей','Тақырып','Дұрыс жауап берген %','Жауап бергендер'],...qrows.map(r=>[qNum[r.id],r.q.level,r.q.topic,r.p,r.n])]],
+     ['Аналитика',[['Көрсеткіш','Мәні'],['Сыныптың орташа нәтижесі, %',avg],['Тапсырған оқушы',B.length],...Object.entries(lv).map(([k,v])=>[k+' деңгей, %',pct(v.c,v.n)]),...Object.entries(tp).map(([k,v])=>[k+', %',pct(v.c,v.n)]),...groups.map(g=>[g.n,g.m.length+' оқушы: '+g.rec.join('; ')])]]]).catch(fail)};
+}
+
+/* rating */
+async function aRating(){
+  if(!adCls){P().innerHTML='<div class="card mut">Сынып жоқ.</div>';return}
+  P().innerHTML=`<div class="card row"><label class="sm mut" for="csel">Сынып:</label>${clsSelect()}<span class="sp"></span><label class="chk"><input type="checkbox" id="rpub" ${AD.settings.ranking_public?'checked':''}> Рейтингті оқушыларға жариялау</label></div><div id="rkb"><div class="loader"><i></i></div></div>`;
+  $('#csel').onchange=e=>{adCls=e.target.value;aRating()};
+  $('#rpub').onchange=async e=>{try{await rpc('ad_save_settings',{p_token:tok(),p:{ranking_public:e.target.checked}});AD.settings.ranking_public=e.target.checked;toast(e.target.checked?'Рейтинг оқушыларға көрінеді':'Рейтинг жасырылды')}catch(er){fail(er)}};
+  let all,week;try{[all,week]=await Promise.all([rpc('ad_ranking',{p_token:tok(),p_class:adCls,p_days:null}),rpc('ad_ranking',{p_token:tok(),p_class:adCls,p_days:7})])}catch(e){return fail(e)}
+  const aw=Object.entries(BADGES).map(([k,[i,n]])=>{const r=all.find(x=>(x.badges||[]).includes(k));return `<div class="card stat"><b>${i}</b><span>${n}</span><div style="font-weight:700;margin-top:6px">${r?esc(r.name):'—'}</div></div>`}).join('');
+  const full=rows=>`<div class="scroll"><table class="stack"><thead><tr><th>Орын</th><th>Оқушы</th><th class="n">Орташа %</th><th class="n">Балл</th><th class="n">Тест</th><th class="n">Әрекет</th><th class="n">Орт. уақыт</th><th class="n">Уақытында</th><th class="n">Прогресс</th><th>Белгілер</th></tr></thead><tbody>${rows.map(r=>`<tr><td data-l="Орын">${r.rank?'#'+r.rank:'—'}</td><td data-l="Оқушы"><b>${esc(r.name)}</b></td><td class="n" data-l="Орташа %">${r.tests_done?r.avg_pct+'%':'—'}</td><td class="n" data-l="Балл">${+r.total_score}</td><td class="n" data-l="Тест">${r.tests_done}</td><td class="n" data-l="Әрекет">${r.attempts}</td><td class="n" data-l="Орт. уақыт">${r.avg_secs?fmtSecs(r.avg_secs):'—'}</td><td class="n" data-l="Уақытында">${r.ontime!=null?r.ontime+'%':'—'}</td><td class="n" data-l="Прогресс">${r.gain!=null?(r.gain>0?'+':'')+r.gain+'%':'—'}</td><td data-l="Белгілер">${(r.badges||[]).map(b=>`<span title="${esc(BADGES[b][1])}">${BADGES[b][0]}</span>`).join(' ')}</td></tr>`).join('')}</tbody></table></div>`;
+  $('#rkb').innerHTML=`<div class="grid g4" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))">${aw}</div><div class="card" style="margin-top:16px"><h3>Жалпы рейтинг</h3>${full(all)}</div><div class="card" style="margin-top:16px"><h3>Апталық рейтинг (соңғы 7 күн)</h3>${full(week)}</div>`;
+}
+
+/* settings */
+function aSettings(){const s=AD.settings;
+  P().innerHTML=`<div class="grid g2"><div class="card"><h3>Басты беттегі мұғалім</h3><div class="row"><div class="ph" style="width:140px"><div class="img" style="border-width:3px">${s.photo?`<img alt="" src="${esc(s.photo)}">`:ATOM}</div></div><div><label class="btn s p" style="cursor:pointer">📷 Сурет жүктеу<input type="file" accept="image/*" id="ph" class="hide"></label>${s.photo?'<button class="btn s d" id="phx" style="margin-left:6px">Алып тастау</button>':''}<p class="mut sm">Сурет автоматты түрде дөңгелек пішінге кесіледі.</p></div></div>
+   <label class="f" for="tn">Аты-жөні</label><input id="tn" type="text" value="${esc(s.teacher_name)}"><label class="f" for="tsub">Қолтаңба</label><input id="tsub" type="text" value="${esc(s.teacher_subtitle)}"><button class="btn p" id="tsv" style="margin-top:12px">Сақтау</button></div>
+   <div class="card"><h3>Құпиясөзді өзгерту</h3><form id="pwf"><label class="f" for="po">Қазіргі құпиясөз</label><input id="po" type="password" autocomplete="current-password"><label class="f" for="pn">Жаңа құпиясөз (кемінде 8 таңба)</label><input id="pn" type="password" autocomplete="new-password"><button class="btn p" style="margin-top:12px">Өзгерту</button></form><p class="mut sm">Құпиясөз өзгерген соң басқа құрылғылардағы админ сессиялары жабылады.</p></div></div>`;
+  $('#ph').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=await resizeImage(f,480,true);await rpc('ad_save_settings',{p_token:tok(),p:{photo:d}});await reloadAD();aSettings();toast('Сурет сақталды')}catch(er){fail(er)}};
+  $('#phx')&&($('#phx').onclick=async()=>{try{await rpc('ad_save_settings',{p_token:tok(),p:{photo:''}});await reloadAD();aSettings()}catch(er){fail(er)}});
+  $('#tsv').onclick=async()=>{try{await rpc('ad_save_settings',{p_token:tok(),p:{teacher_name:$('#tn').value,teacher_subtitle:$('#tsub').value}});await reloadAD();toast('Сақталды')}catch(er){fail(er)}};
+  $('#pwf').onsubmit=async e=>{e.preventDefault();try{await rpc('ad_change_password',{p_token:tok(),p_old:$('#po').value,p_new:$('#pn').value});$('#po').value=$('#pn').value='';toast('Құпиясөз өзгертілді')}catch(er){fail(er)}};
+}
+
+route();
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+</body></html>
