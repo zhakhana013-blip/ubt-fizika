@@ -224,7 +224,7 @@ begin
 end $$;
 
 create or replace function public.st_start(p_token text, p_test uuid) returns jsonb language plpgsql security definer set search_path=public as $$
-declare sid uuid; t tests; a attempts; used int; allowed int; v smallint; pos int; ord uuid[]; oo jsonb := '{}'; q record; nid uuid; cnt1 int; cnt2 int;
+declare sid uuid; t tests; a attempts; used int; allowed int; v smallint; pos int; qord uuid[]; oo jsonb := '{}'; q record; nid uuid; cnt1 int; cnt2 int;
 begin
   sid := _student(p_token);
   perform _close_expired(sid);
@@ -246,7 +246,7 @@ begin
   end if;
   if v=1 and cnt1=0 then v:=2; elsif v=2 and cnt2=0 then v:=1; end if;
   if cnt1+cnt2=0 then raise exception 'Тестте сұрақтар жоқ.'; end if;
-  select array_agg(id order by case when t.shuffle_questions then random() else 0 end, case level when 'A' then 1 when 'B' then 2 else 3 end, ord) into ord
+  select array_agg(id order by case when t.shuffle_questions then random() else 0 end, case level when 'A' then 1 when 'B' then 2 else 3 end, questions.ord) into qord
     from questions where test_id=p_test and variant=v;
   if t.shuffle_options then
     for q in select id from questions where test_id=p_test and variant=v loop
@@ -254,7 +254,7 @@ begin
     end loop;
   end if;
   insert into attempts(test_id,student_id,variant,q_order,opt_orders,deadline)
-    values(p_test,sid,v,ord,oo, case when t.ends_at is not null then least(now()+make_interval(mins=>t.duration_min), t.ends_at) else now()+make_interval(mins=>t.duration_min) end)
+    values(p_test,sid,v,qord,oo, case when t.ends_at is not null then least(now()+make_interval(mins=>t.duration_min), t.ends_at) else now()+make_interval(mins=>t.duration_min) end)
     returning id into nid;
   return _attempt_payload(nid);
 end $$;
