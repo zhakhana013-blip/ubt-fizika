@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 170" font-family="Arial" font-size="13"><rect width="340" height="170" fill="#fff"/>
+<rect x="20" y="70" width="300" height="10" rx="3" fill="#6b5cff"/><path d="M95 80l-16 34h32z" fill="#1d2b64"/>
+<line x1="20" y1="80" x2="20" y2="110" stroke="#111"/><rect x="5" y="110" width="30" height="26" fill="#9aa3c7" stroke="#111"/><text x="2" y="152">300 Н</text>
+<path d="M320 82v38" stroke="#c0267a" stroke-width="3"/><path d="M320 128l-6-12h12z" fill="#c0267a"/><text x="300" y="150">F = ?</text>
+<path d="M20 55H95M95 55H320" stroke="#111" fill="none"/><path d="M20 50v10M95 50v10M320 50v10" stroke="#111"/>
+<text x="38" y="46">20 см</text><text x="186" y="46">60 см</text><text x="104" y="104">O</text></svg>
